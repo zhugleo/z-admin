@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # 每周一 UTC 01:00（北京时间 09:00）扫描依赖漏洞，也可在 Actions 页手动触发
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+# 同一分支的新 push 会取消旧的进行中任务；定时/手动触发与 push 分组隔离，互不取消
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: 质量门禁（check 五步 + E2E）
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.1
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      # check 脚本串联：typecheck → lint → test:coverage → build → docs:build
+      # 覆盖率阈值 95/95/95/95（vitest 4 口径，948 用例）在 vitest.config.ts 里，不足会非零退出阻断流水线
+      - name: 运行五步门禁
+        run: pnpm check
+
+      - name: 运行 E2E 试点链路
+        run: pnpm test:e2e
+
+      - name: 上传覆盖率报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          if-no-files-found: ignore
+
+      - name: 上传 E2E 失败截图
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-traces
+          path: node_modules/.tmp/playwright-results/
+          if-no-files-found: ignore
+
+  # 只在定时/手动触发时跑；audit-level=high，moderate 仅提示不阻断（当前 i18next 20.6.1 已评估为可接受风险）
+  audit:
+    name: 依赖安全扫描
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.1
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 扫描依赖漏洞
+        run: pnpm audit:deps

@@ -1,0 +1,88 @@
+.ivu-city {
+  display: inline-block;
+  width: 100%;
+  position: relative;
+}
+.ivu-city .ivu-dropdown {
+  width: 100%;
+}
+.ivu-city-rel {
+  display: inline-block;
+  width: 100%;
+  position: relative;
+  cursor: pointer;
+}
+.ivu-city-disabled .ivu-city-rel {
+  cursor: not-allowed;
+}
+.ivu-city-arrow {
+  transition: all 0.2s ease-in-out;
+}
+.ivu-city-visible .ivu-city-arrow:nth-of-type(2) {
+  transform: rotate(180deg);
+}
+.ivu-city .ivu-select-dropdown {
+  width: 400px;
+}
+.ivu-city-drop {
+  width: 400px;
+  padding: 2px 8px;
+}
+.ivu-city-drop-cities {
+  margin-bottom: 8px;
+}
+.ivu-city-drop-cities span {
+  display: inline-block;
+  margin-right: 4px;
+  cursor: pointer;
+}
+.ivu-city-drop-cities span:hover {
+  color: #57a3f3;
+}
+.ivu-city-drop-menu {
+  margin-bottom: 8px;
+}
+.ivu-city-drop-type {
+  display: inline-block;
+}
+.ivu-city-drop-search {
+  display: inline-block;
+  margin-left: 8px;
+}
+.ivu-city-drop-list-letter {
+  margin-bottom: 8px;
+}
+.ivu-city-drop-list-letter .ivu-tag {
+  cursor: pointer;
+}
+.ivu-city-drop-list-letter .ivu-tag:hover .ivu-tag-text {
+  color: #57a3f3;
+}
+.ivu-city-drop-list-main {
+  max-height: 200px;
+  overflow: auto;
+}
+.ivu-city-drop-list-main dt {
+  float: left;
+  font-weight: bold;
+}
+.ivu-city-drop-list-main dd {
+  white-space: normal;
+  margin-inline-start: 40px;
+  margin-bottom: 8px;
+}
+.ivu-city-drop-list-main dd li {
+  display: inline-block;
+  margin-right: 9px;
+  cursor: pointer;
+}
+.ivu-city-drop-list-main dd li:hover {
+  color: #57a3f3;
+}
+.ivu-city-drop-list-main-city dd {
+  margin-inline-start: 24px;
+}
+.ivu-city-transfer.ivu-select-dropdown {
+  max-height: none;
+  overflow: visible;
+}

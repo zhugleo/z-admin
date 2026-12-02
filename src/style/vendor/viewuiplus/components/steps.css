@@ -1,0 +1,315 @@
+.ivu-steps {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  font-size: 0;
+  line-height: 1.5;
+}
+.ivu-steps-item {
+  display: inline-block;
+  position: relative;
+  vertical-align: top;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  overflow: hidden;
+}
+.ivu-steps-item:last-child {
+  -webkit-box-flex: 0;
+  -ms-flex: 0;
+  flex: none;
+}
+.ivu-steps-item.ivu-steps-status-wait .ivu-steps-head-inner {
+  background-color: #fff;
+}
+.ivu-steps-item.ivu-steps-status-wait .ivu-steps-head-inner > .ivu-steps-icon,
+.ivu-steps-item.ivu-steps-status-wait .ivu-steps-head-inner span {
+  color: #ccc;
+}
+.ivu-steps-item.ivu-steps-status-wait .ivu-steps-title {
+  color: #999;
+}
+.ivu-steps-item.ivu-steps-status-wait .ivu-steps-content {
+  color: #999;
+}
+.ivu-steps-item.ivu-steps-status-wait .ivu-steps-tail > i {
+  background-color: #e8eaec;
+}
+.ivu-steps-item.ivu-steps-status-process .ivu-steps-head-inner {
+  border-color: #2d8cf0;
+  background-color: #2d8cf0;
+}
+.ivu-steps-item.ivu-steps-status-process .ivu-steps-head-inner > .ivu-steps-icon,
+.ivu-steps-item.ivu-steps-status-process .ivu-steps-head-inner span {
+  color: #fff;
+}
+.ivu-steps-item.ivu-steps-status-process .ivu-steps-title {
+  color: #666;
+}
+.ivu-steps-item.ivu-steps-status-process .ivu-steps-content {
+  color: #666;
+}
+.ivu-steps-item.ivu-steps-status-process .ivu-steps-tail > i {
+  background-color: #e8eaec;
+}
+.ivu-steps-item.ivu-steps-status-finish .ivu-steps-head-inner {
+  background-color: #fff;
+  border-color: #2d8cf0;
+}
+.ivu-steps-item.ivu-steps-status-finish .ivu-steps-head-inner > .ivu-steps-icon,
+.ivu-steps-item.ivu-steps-status-finish .ivu-steps-head-inner span {
+  color: #2d8cf0;
+}
+.ivu-steps-item.ivu-steps-status-finish .ivu-steps-tail > i:after {
+  width: 100%;
+  background: #2d8cf0;
+  transition: all 0.2s ease-in-out;
+  opacity: 1;
+}
+.ivu-steps-item.ivu-steps-status-finish .ivu-steps-title {
+  color: #999;
+}
+.ivu-steps-item.ivu-steps-status-finish .ivu-steps-content {
+  color: #999;
+}
+.ivu-steps-item.ivu-steps-status-error .ivu-steps-head-inner {
+  background-color: #fff;
+  border-color: #ed4014;
+}
+.ivu-steps-item.ivu-steps-status-error .ivu-steps-head-inner > .ivu-steps-icon {
+  color: #ed4014;
+}
+.ivu-steps-item.ivu-steps-status-error .ivu-steps-title {
+  color: #ed4014;
+}
+.ivu-steps-item.ivu-steps-status-error .ivu-steps-content {
+  color: #ed4014;
+}
+.ivu-steps-item.ivu-steps-status-error .ivu-steps-tail > i {
+  background-color: #e8eaec;
+}
+.ivu-steps-item.ivu-steps-next-error .ivu-steps-tail > i,
+.ivu-steps-item.ivu-steps-next-error .ivu-steps-tail > i:after {
+  background-color: #ed4014;
+}
+.ivu-steps-item.ivu-steps-custom .ivu-steps-head-inner {
+  background: none;
+  border: 0;
+  width: auto;
+  height: auto;
+}
+.ivu-steps-item.ivu-steps-custom .ivu-steps-head-inner > .ivu-steps-icon {
+  font-size: 20px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+}
+.ivu-steps-item.ivu-steps-custom.ivu-steps-status-process .ivu-steps-head-inner > .ivu-steps-icon {
+  color: #2d8cf0;
+}
+.ivu-steps-item:last-child .ivu-steps-tail {
+  display: none;
+}
+.ivu-steps .ivu-steps-head,
+.ivu-steps .ivu-steps-main {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+}
+.ivu-steps .ivu-steps-head {
+  background: #fff;
+}
+.ivu-steps .ivu-steps-head-inner {
+  display: block;
+  width: 26px;
+  height: 26px;
+  line-height: 24px;
+  margin-right: 8px;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  font-size: 14px;
+  transition: background-color 0.2s ease-in-out;
+}
+.ivu-steps .ivu-steps-head-inner > .ivu-steps-icon {
+  line-height: 1;
+  position: relative;
+}
+.ivu-steps .ivu-steps-head-inner > .ivu-steps-icon.ivu-icon {
+  font-size: 24px;
+}
+.ivu-steps .ivu-steps-head-inner > .ivu-steps-icon.ivu-icon-ios-checkmark-empty,
+.ivu-steps .ivu-steps-head-inner > .ivu-steps-icon.ivu-icon-ios-close-empty {
+  font-weight: bold;
+}
+.ivu-steps .ivu-steps-main {
+  margin-top: 2.5px;
+  display: inline;
+}
+.ivu-steps .ivu-steps-custom .ivu-steps-title {
+  margin-top: 2.5px;
+}
+.ivu-steps .ivu-steps-title {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding-right: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #666;
+  background: #fff;
+}
+.ivu-steps .ivu-steps-title > a:first-child:last-child {
+  color: #666;
+}
+.ivu-steps .ivu-steps-item-last .ivu-steps-title {
+  padding-right: 0;
+  width: 100%;
+}
+.ivu-steps .ivu-steps-content {
+  font-size: 12px;
+  color: #999;
+}
+.ivu-steps .ivu-steps-tail {
+  width: 100%;
+  padding: 0 10px;
+  position: absolute;
+  left: 0;
+  top: 13px;
+}
+.ivu-steps .ivu-steps-tail > i {
+  display: inline-block;
+  width: 100%;
+  height: 1px;
+  vertical-align: top;
+  background: #e8eaec;
+  border-radius: 1px;
+  position: relative;
+}
+.ivu-steps .ivu-steps-tail > i:after {
+  content: '';
+  width: 0;
+  height: 100%;
+  background: #e8eaec;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+}
+.ivu-steps.ivu-steps-small .ivu-steps-head-inner {
+  width: 18px;
+  height: 18px;
+  line-height: 16px;
+  margin-right: 10px;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 12px;
+}
+.ivu-steps.ivu-steps-small .ivu-steps-head-inner > .ivu-steps-icon.ivu-icon {
+  font-size: 16px;
+  top: 0;
+}
+.ivu-steps.ivu-steps-small .ivu-steps-main {
+  margin-top: 0;
+}
+.ivu-steps.ivu-steps-small .ivu-steps-title {
+  margin-bottom: 4px;
+  margin-top: 0;
+  color: #666;
+  font-size: 12px;
+  font-weight: bold;
+}
+.ivu-steps.ivu-steps-small .ivu-steps-content {
+  font-size: 12px;
+  color: #999;
+  padding-left: 30px;
+}
+.ivu-steps.ivu-steps-small .ivu-steps-tail {
+  top: 8px;
+  padding: 0 8px;
+}
+.ivu-steps.ivu-steps-small .ivu-steps-tail > i {
+  height: 1px;
+  width: 100%;
+  border-radius: 1px;
+}
+.ivu-steps.ivu-steps-small .ivu-steps-item.ivu-steps-custom .ivu-steps-head-inner,
+.ivu-steps .ivu-steps-item.ivu-steps-custom .ivu-steps-head-inner {
+  width: inherit;
+  height: inherit;
+  line-height: inherit;
+  border-radius: 0;
+  border: 0;
+  background: none;
+}
+.ivu-steps-vertical {
+  display: block;
+}
+.ivu-steps-vertical .ivu-steps-item {
+  display: block;
+  overflow: visible;
+}
+.ivu-steps-vertical .ivu-steps-tail {
+  position: absolute;
+  left: 13px;
+  top: 0;
+  height: 100%;
+  width: 1px;
+  padding: 30px 0 4px 0;
+}
+.ivu-steps-vertical .ivu-steps-tail > i {
+  height: 100%;
+  width: 1px;
+}
+.ivu-steps-vertical .ivu-steps-tail > i:after {
+  height: 0;
+  width: 100%;
+}
+.ivu-steps-vertical .ivu-steps-status-finish .ivu-steps-tail > i:after {
+  height: 100%;
+}
+.ivu-steps-vertical .ivu-steps-head {
+  float: left;
+}
+.ivu-steps-vertical .ivu-steps-head-inner {
+  margin-right: 16px;
+}
+.ivu-steps-vertical .ivu-steps-main {
+  min-height: 47px;
+  overflow: hidden;
+  display: block;
+}
+.ivu-steps-vertical .ivu-steps-main .ivu-steps-title {
+  line-height: 26px;
+}
+.ivu-steps-vertical .ivu-steps-main .ivu-steps-content {
+  padding-bottom: 12px;
+  padding-left: 0;
+}
+.ivu-steps-vertical .ivu-steps-custom .ivu-steps-icon {
+  left: 4px;
+}
+.ivu-steps-vertical.ivu-steps-small .ivu-steps-custom .ivu-steps-icon {
+  left: 0;
+}
+.ivu-steps-vertical.ivu-steps-small .ivu-steps-tail {
+  position: absolute;
+  left: 9px;
+  top: 0;
+  padding: 22px 0 4px 0;
+}
+.ivu-steps-vertical.ivu-steps-small .ivu-steps-tail > i {
+  height: 100%;
+}
+.ivu-steps-vertical.ivu-steps-small .ivu-steps-title {
+  line-height: 18px;
+}
+.ivu-steps-horizontal.ivu-steps-hidden {
+  visibility: hidden;
+}
+.ivu-steps-horizontal .ivu-steps-content {
+  padding-left: 35px;
+}
+.ivu-steps-horizontal .ivu-steps-item:not(:first-child) .ivu-steps-head {
+  padding-left: 10px;
+  margin-left: -10px;
+}

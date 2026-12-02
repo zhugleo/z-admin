@@ -1,0 +1,53 @@
+.ivu-avatar {
+  display: inline-block;
+  text-align: center;
+  background: #ccc;
+  color: #fff;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  vertical-align: middle;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  border-radius: 50%;
+}
+.ivu-avatar-image {
+  background: transparent;
+}
+.ivu-avatar .ivu-icon {
+  position: relative;
+  top: -1px;
+}
+.ivu-avatar.ivu-avatar-icon {
+  font-size: 18px;
+}
+.ivu-avatar-large {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  border-radius: 50%;
+}
+.ivu-avatar-large.ivu-avatar-icon {
+  font-size: 24px;
+}
+.ivu-avatar-large .ivu-icon {
+  position: relative;
+  top: -2px;
+}
+.ivu-avatar-small {
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  border-radius: 50%;
+}
+.ivu-avatar-small.ivu-avatar-icon {
+  font-size: 14px;
+}
+.ivu-avatar-square {
+  border-radius: 4px;
+}
+.ivu-avatar > img {
+  width: 100%;
+  height: 100%;
+}

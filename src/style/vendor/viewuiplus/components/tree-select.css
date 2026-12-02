@@ -1,0 +1,30 @@
+.ivu-tree-select .ivu-select-dropdown {
+  padding: 0;
+}
+.ivu-tree-select .ivu-tree,
+.ivu-tree-select-transfer .ivu-tree {
+  padding: 0 6px;
+}
+.ivu-tree-select .ivu-tree li,
+.ivu-tree-select-transfer .ivu-tree li {
+  font-size: 14px;
+}
+.ivu-tree-select .ivu-tree-title,
+.ivu-tree-select-transfer .ivu-tree-title {
+  display: inline-block;
+  width: calc(100% - 18px);
+  vertical-align: middle;
+}
+.ivu-tree-select .ivu-checkbox-wrapper + .ivu-tree-title,
+.ivu-tree-select-transfer .ivu-checkbox-wrapper + .ivu-tree-title {
+  width: calc(100% - 44px);
+}
+.ivu-tree-select .ivu-tree-title {
+  padding: 2px 4px 4px;
+}
+.ivu-tree-select-transfer {
+  padding: 0;
+}
+.ivu-tree-select-transfer .ivu-tree-title {
+  padding: 0 4px 2px;
+}

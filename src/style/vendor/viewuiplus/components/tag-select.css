@@ -1,0 +1,25 @@
+.ivu-tag-select {
+  position: relative;
+  max-height: 32px;
+  margin-left: -8px;
+  overflow: hidden;
+  line-height: 32px;
+  user-select: none;
+}
+.ivu-tag-select-expanded {
+  max-height: 200px;
+}
+.ivu-tag-select-option {
+  display: inline-block;
+}
+.ivu-tag-select-option .ivu-tag {
+  margin-right: 24px;
+}
+.ivu-tag-select-expand-btn {
+  position: absolute;
+  top: 1px;
+  right: 0;
+}
+.ivu-tag-select-with-expanded {
+  padding-right: 50px;
+}

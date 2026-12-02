@@ -1,0 +1,23 @@
+.ivu-select-dropdown {
+  width: inherit;
+  max-height: 200px;
+  overflow: auto;
+  margin: 5px 0;
+  padding: 5px 0;
+  background-color: #fff;
+  box-sizing: border-box;
+  border-radius: 4px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  z-index: 900;
+}
+.ivu-select-dropdown-transfer {
+  z-index: 1060;
+  width: auto;
+}
+.ivu-select-dropdown.ivu-transfer-no-max-height {
+  max-height: none;
+}
+.ivu-modal .ivu-select-dropdown {
+  position: absolute !important;
+}

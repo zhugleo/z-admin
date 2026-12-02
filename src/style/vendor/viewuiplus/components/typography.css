@@ -1,0 +1,370 @@
+.ivu-typography {
+  color: #515a6e;
+  overflow-wrap: break-word;
+}
+.ivu-typography.ivu-typography-secondary {
+  color: rgba(0, 0, 0, 0.45);
+}
+.ivu-typography.ivu-typography-success {
+  color: #19be6b;
+}
+.ivu-typography.ivu-typography-warning {
+  color: #ff9900;
+}
+.ivu-typography.ivu-typography-danger {
+  color: #ed4014;
+}
+a.ivu-typography.ivu-typography-danger:active,
+a.ivu-typography.ivu-typography-danger:focus {
+  color: #c72606;
+}
+a.ivu-typography.ivu-typography-danger:hover {
+  color: #fa683c;
+}
+.ivu-typography.ivu-typography-disabled {
+  color: rgba(0, 0, 0, 0.25);
+  cursor: not-allowed;
+  user-select: none;
+}
+div.ivu-typography,
+.ivu-typography p {
+  margin-bottom: 1em;
+}
+h1.ivu-typography,
+div.ivu-typography-h1,
+div.ivu-typography-h1 textarea,
+.ivu-typography h1 {
+  margin-bottom: 0.5em;
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 1.23;
+}
+h2.ivu-typography,
+div.ivu-typography-h2,
+div.ivu-typography-h2 textarea,
+.ivu-typography h2 {
+  margin-bottom: 0.5em;
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.35;
+}
+h3.ivu-typography,
+div.ivu-typography-h3,
+div.ivu-typography-h3 textarea,
+.ivu-typography h3 {
+  margin-bottom: 0.5em;
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.35;
+}
+h4.ivu-typography,
+div.ivu-typography-h4,
+div.ivu-typography-h4 textarea,
+.ivu-typography h4 {
+  margin-bottom: 0.5em;
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.4;
+}
+h5.ivu-typography,
+div.ivu-typography-h5,
+div.ivu-typography-h5 textarea,
+.ivu-typography h5 {
+  margin-bottom: 0.5em;
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+}
+h6.ivu-typography,
+div.ivu-typography-h6,
+div.ivu-typography-h6 textarea,
+.ivu-typography h6 {
+  margin-bottom: 0.5em;
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ivu-typography + h1.ivu-typography,
+.ivu-typography + h2.ivu-typography,
+.ivu-typography + h3.ivu-typography,
+.ivu-typography + h4.ivu-typography,
+.ivu-typography + h5.ivu-typography,
+.ivu-typography + h6.ivu-typography {
+  margin-top: 1.2em;
+}
+.ivu-typography div + h1,
+.ivu-typography ul + h1,
+.ivu-typography li + h1,
+.ivu-typography p + h1,
+.ivu-typography h1 + h1,
+.ivu-typography h2 + h1,
+.ivu-typography h3 + h1,
+.ivu-typography h4 + h1,
+.ivu-typography h5 + h1,
+.ivu-typography h6 + h1,
+.ivu-typography div + h2,
+.ivu-typography ul + h2,
+.ivu-typography li + h2,
+.ivu-typography p + h2,
+.ivu-typography h1 + h2,
+.ivu-typography h2 + h2,
+.ivu-typography h3 + h2,
+.ivu-typography h4 + h2,
+.ivu-typography h5 + h2,
+.ivu-typography h6 + h2,
+.ivu-typography div + h3,
+.ivu-typography ul + h3,
+.ivu-typography li + h3,
+.ivu-typography p + h3,
+.ivu-typography h1 + h3,
+.ivu-typography h2 + h3,
+.ivu-typography h3 + h3,
+.ivu-typography h4 + h3,
+.ivu-typography h5 + h3,
+.ivu-typography h6 + h3,
+.ivu-typography div + h4,
+.ivu-typography ul + h4,
+.ivu-typography li + h4,
+.ivu-typography p + h4,
+.ivu-typography h1 + h4,
+.ivu-typography h2 + h4,
+.ivu-typography h3 + h4,
+.ivu-typography h4 + h4,
+.ivu-typography h5 + h4,
+.ivu-typography h6 + h4,
+.ivu-typography div + h5,
+.ivu-typography ul + h5,
+.ivu-typography li + h5,
+.ivu-typography p + h5,
+.ivu-typography h1 + h5,
+.ivu-typography h2 + h5,
+.ivu-typography h3 + h5,
+.ivu-typography h4 + h5,
+.ivu-typography h5 + h5,
+.ivu-typography h6 + h5,
+.ivu-typography div + h6,
+.ivu-typography ul + h6,
+.ivu-typography li + h6,
+.ivu-typography p + h6,
+.ivu-typography h1 + h6,
+.ivu-typography h2 + h6,
+.ivu-typography h3 + h6,
+.ivu-typography h4 + h6,
+.ivu-typography h5 + h6,
+.ivu-typography h6 + h6 {
+  margin-top: 1.2em;
+}
+a.ivu-typography-ellipsis,
+span.ivu-typography-ellipsis {
+  display: inline-block;
+  max-width: 100%;
+}
+a.ivu-typography,
+.ivu-typography a {
+  color: #2D8cF0;
+  outline: none;
+  cursor: pointer;
+  transition: color 0.3s;
+  text-decoration: none;
+}
+a.ivu-typography:focus,
+.ivu-typography a:focus,
+a.ivu-typography:hover,
+.ivu-typography a:hover {
+  color: #57a3f3;
+}
+a.ivu-typography:active,
+.ivu-typography a:active {
+  color: #2b85e4;
+}
+a.ivu-typography:active,
+.ivu-typography a:active,
+a.ivu-typography:hover,
+.ivu-typography a:hover {
+  text-decoration: none;
+}
+a.ivu-typography[disabled],
+.ivu-typography a[disabled],
+a.ivu-typography.ivu-typography-disabled,
+.ivu-typography a.ivu-typography-disabled {
+  color: rgba(0, 0, 0, 0.25);
+  cursor: not-allowed;
+}
+a.ivu-typography[disabled]:active,
+.ivu-typography a[disabled]:active,
+a.ivu-typography.ivu-typography-disabled:active,
+.ivu-typography a.ivu-typography-disabled:active,
+a.ivu-typography[disabled]:hover,
+.ivu-typography a[disabled]:hover,
+a.ivu-typography.ivu-typography-disabled:hover,
+.ivu-typography a.ivu-typography-disabled:hover {
+  color: rgba(0, 0, 0, 0.25);
+}
+a.ivu-typography[disabled]:active,
+.ivu-typography a[disabled]:active,
+a.ivu-typography.ivu-typography-disabled:active,
+.ivu-typography a.ivu-typography-disabled:active {
+  pointer-events: none;
+}
+.ivu-typography code {
+  margin: 0 0.2em;
+  padding: 0.2em 0.4em 0.1em;
+  font-size: 85%;
+  background: rgba(150, 150, 150, 0.1);
+  border: 1px solid rgba(100, 100, 100, 0.2);
+  border-radius: 3px;
+}
+.ivu-typography kbd {
+  margin: 0 0.2em;
+  padding: 0.15em 0.4em 0.1em;
+  font-size: 90%;
+  background: rgba(150, 150, 150, 0.06);
+  border: 1px solid rgba(100, 100, 100, 0.2);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}
+.ivu-typography mark {
+  padding: 0;
+  background-color: #ffe58f;
+}
+.ivu-typography u,
+.ivu-typography ins {
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
+}
+.ivu-typography s,
+.ivu-typography del {
+  text-decoration: line-through;
+}
+.ivu-typography strong {
+  font-weight: 600;
+}
+.ivu-typography-expand,
+.ivu-typography-edit,
+.ivu-typography-copy {
+  color: #2D8cF0;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+  transition: color 0.3s;
+  margin-left: 4px;
+}
+.ivu-typography-expand:focus,
+.ivu-typography-edit:focus,
+.ivu-typography-copy:focus,
+.ivu-typography-expand:hover,
+.ivu-typography-edit:hover,
+.ivu-typography-copy:hover {
+  color: #57a3f3;
+}
+.ivu-typography-expand:active,
+.ivu-typography-edit:active,
+.ivu-typography-copy:active {
+  color: #2b85e4;
+}
+.ivu-typography-copy,
+.ivu-typography-edit {
+  display: inline-block;
+}
+.ivu-typography-copy-success,
+.ivu-typography-copy-success:hover,
+.ivu-typography-copy-success:focus {
+  color: #19be6b;
+}
+.ivu-typography-edit-content {
+  position: relative;
+}
+div.ivu-typography-edit-content {
+  left: -8px;
+  margin-top: -5.5px;
+  margin-bottom: calc(1em - (4px + 1.5px));
+}
+.ivu-typography-edit-content-confirm {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: normal;
+  font-size: 14px;
+  font-style: normal;
+  pointer-events: none;
+}
+.ivu-typography-edit-content textarea {
+  resize: none;
+  height: 1em;
+  margin: 0 !important;
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -moz-transition: none;
+}
+.ivu-typography ul,
+.ivu-typography ol {
+  margin: 0 0 1em;
+  padding: 0;
+}
+.ivu-typography ul li,
+.ivu-typography ol li {
+  margin: 0 0 0 20px;
+  padding: 0 0 0 4px;
+}
+.ivu-typography ul {
+  list-style-type: circle;
+}
+.ivu-typography ul ul {
+  list-style-type: disc;
+}
+.ivu-typography ol {
+  list-style-type: decimal;
+}
+.ivu-typography pre,
+.ivu-typography blockquote {
+  margin: 1em 0;
+}
+.ivu-typography pre {
+  padding: 0.4em 0.6em;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background: rgba(150, 150, 150, 0.1);
+  border: 1px solid rgba(100, 100, 100, 0.2);
+  border-radius: 3px;
+}
+.ivu-typography pre code {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-family: inherit;
+  background: transparent;
+  border: 0;
+}
+.ivu-typography blockquote {
+  padding: 0 0 0 0.6em;
+  border-left: 4px solid rgba(100, 100, 100, 0.2);
+  opacity: 0.85;
+}
+.ivu-typography-single-line {
+  white-space: nowrap;
+}
+.ivu-typography-ellipsis-single-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+a.ivu-typography-ellipsis-single-line,
+span.ivu-typography-ellipsis-single-line {
+  vertical-align: bottom;
+}
+.ivu-typography-ellipsis-line-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+a.ivu-typography-ellipsis-line-clamp,
+span.ivu-typography-ellipsis-line-clamp {
+  display: -webkit-inline-box;
+}

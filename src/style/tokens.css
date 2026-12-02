@@ -1,0 +1,193 @@
+/**
+ * 第 1 层：自建语义变量 --admin-*（运行期）
+ *
+ * 三层变量体系的第一层，权威定义见 docs/theme/tokens.md §4。
+ * - :root          亮色基准
+ * - html.dark     暗色候选变量层（view-ui-plus 无官方暗色层，自建）
+ * - html[data-theme="*"]  8 套导航主题（只覆盖侧栏语义，不污染全局主色出口）
+ *
+ * 注意：这些变量由 tailwind.css 的 @theme 出口映射为 --color-*。
+ * 业务层只消费 @theme 出口（Tailwind 工具类 / var(--color-*)），不硬编码色值。
+ */
+
+:root {
+  /* 主题色（与 view-ui-plus 编译期色板同一套，见 DESIGN.md §2.1 与 docs/theme/tokens.md §3） */
+  --admin-color-primary: #2d8cf0;
+  /* 主色派生：用 color-mix 从 --admin-color-primary 推导，而不是写死 rgba。
+     这样运行时换主题/换主色（useDataThemeChange 覆写 --admin-color-primary）后，
+     浅底强调色与悬浮色自动跟随，不会残留旧主色（曾出现紫色主题里标签仍是蓝底的问题）。 */
+  --admin-color-primary-hover: color-mix(in srgb, var(--admin-color-primary) 80%, #ffffff);
+  --admin-color-primary-light: color-mix(in srgb, var(--admin-color-primary) 12%, transparent);
+  --admin-color-success: #19be6b;
+  --admin-color-warning: #ff9900;
+  --admin-color-danger: #ed4014;
+  --admin-color-info: #2db7f5;
+
+  /* 背景（DESIGN.md §2.1：Layout / Container / Inverted 分层） */
+  --admin-bg-page: #f7fafc;
+  --admin-bg-container: #ffffff;
+  --admin-bg-elevated: #ffffff;
+  --admin-bg-hover: #f3f4f6;
+  --admin-bg-active: #e9ebf0;
+  --admin-bg-sidebar: #001428;
+  --admin-bg-mask: rgba(0, 0, 0, 0.45);
+
+  /* 文字 */
+  --admin-text-primary: #1f1f1f;
+  --admin-text-regular: #515a6e;
+  --admin-text-secondary: #808695;
+  --admin-text-placeholder: #c5c8ce;
+  --admin-text-inverse: #ffffff;
+
+  /* 边框 */
+  --admin-border-base: #dcdee2;
+  --admin-border-light: #e8eaec;
+  --admin-border-dark: #c5c8ce;
+
+  /* 圆角 / 阴影（主题无关）：常规组件 6px、卡片 8px，见 DESIGN.md §2.3 */
+  --admin-radius-sm: 4px;
+  --admin-radius-md: 6px;
+  --admin-radius-lg: 8px;
+  --admin-radius-round: 999px;
+  --admin-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --admin-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --admin-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.14);
+  /* 布局三件套阴影（DESIGN.md §2.4 固定值，不随亮暗变化：导航同为浅色容器） */
+  --admin-shadow-header: 0 1px 2px rgb(0, 21, 41, 0.08);
+  --admin-shadow-sider: 2px 0 8px 0 rgb(29, 35, 41, 0.05);
+  --admin-shadow-tag: 0 1px 2px rgb(0, 21, 41, 0.08);
+  /* 卡片阴影（DESIGN.md §2.4「卡片：使用轻量阴影」）。
+     亮色下页面底色 #f7fafc 与卡片 #fff 只差 8 级灰度，单靠底色分层几乎看不出来，
+     必须有极轻阴影把卡片托起来；暗色下改由 Container/Layout 两级背景差分层，
+     不再叠阴影（暗底上的投影只会糊成一圈脏边）。 */
+  --admin-shadow-card: 0 1px 2px rgb(0, 21, 41, 0.04);
+
+  /* 侧栏导航语义（由 8 主题覆盖，此处给默认值） */
+  --admin-sidebar-hover: rgba(64, 145, 247, 0.15);
+  --admin-sidebar-text: rgba(254, 254, 254, 0.65);
+  --admin-sidebar-active: #4091f7;
+  --admin-sidebar-logo-bg: #002040;
+  --admin-sidebar-logo-text: #ffffff;
+}
+
+/* 暗色候选变量层：只覆写语义变量，view-ui-plus 组件由 bridge.css 跟随 */
+html.dark {
+  --admin-color-primary: #5b8ff9;
+  /* 暗底上浅主色更需可见度：提高混合比例 */
+  --admin-color-primary-light: color-mix(in srgb, var(--admin-color-primary) 22%, transparent);
+  --admin-color-success: #52c41a;
+  --admin-color-warning: #faad14;
+  --admin-color-danger: #ff4d4f;
+  --admin-color-info: #5b8ff9;
+
+  --admin-bg-page: #121212;
+  --admin-bg-container: #1c1c1c;
+  --admin-bg-elevated: #242424;
+  --admin-bg-hover: #2a2a2a;
+  --admin-bg-active: #343434;
+  --admin-bg-sidebar: #141414;
+  --admin-bg-mask: rgba(0, 0, 0, 0.65);
+
+  --admin-text-primary: #e0e0e0;
+  --admin-text-regular: #c4c8d0;
+  --admin-text-secondary: #8b909c;
+  --admin-text-placeholder: #6b7180;
+  --admin-text-inverse: #121212;
+
+  --admin-border-base: #303030;
+  --admin-border-light: #262626;
+  --admin-border-dark: #3d3d3d;
+
+  --admin-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --admin-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.6);
+  --admin-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.7);
+  --admin-shadow-header: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --admin-shadow-sider: 2px 0 8px 0 rgba(0, 0, 0, 0.4);
+  --admin-shadow-tag: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --admin-shadow-card: none;
+}
+
+/* 8 套导航主题：仅覆盖侧栏语义变量，不污染全局主色出口 */
+html[data-theme='light'] {
+  --admin-bg-sidebar: #ffffff;
+  --admin-sidebar-hover: #f6f6f6;
+  --admin-sidebar-text: rgba(0, 0, 0, 0.6);
+  --admin-sidebar-active: #2d8cf0;
+  --admin-sidebar-logo-bg: #ffffff;
+  --admin-sidebar-logo-text: rgba(0, 0, 0, 0.85);
+}
+
+html[data-theme='default'] {
+  --admin-bg-sidebar: #001428;
+  --admin-sidebar-hover: rgba(64, 145, 247, 0.15);
+  --admin-sidebar-text: rgba(254, 254, 254, 0.65);
+  --admin-sidebar-active: #4091f7;
+  --admin-sidebar-logo-bg: #002040;
+  --admin-sidebar-logo-text: #ffffff;
+}
+
+html[data-theme='saucePurple'] {
+  --admin-bg-sidebar: #130824;
+  --admin-sidebar-hover: rgba(105, 58, 201, 0.15);
+  --admin-sidebar-text: #7a80b4;
+  --admin-sidebar-active: #693ac9;
+  --admin-sidebar-logo-bg: #1f0c38;
+  --admin-sidebar-logo-text: #ffffff;
+}
+
+html[data-theme='pink'] {
+  --admin-bg-sidebar: #28081a;
+  --admin-sidebar-hover: rgba(216, 68, 147, 0.15);
+  --admin-sidebar-text: #7a80b4;
+  --admin-sidebar-active: #d84493;
+  --admin-sidebar-logo-bg: #3f0d29;
+  --admin-sidebar-logo-text: #ffffff;
+}
+
+html[data-theme='dusk'] {
+  --admin-bg-sidebar: #2a0608;
+  --admin-sidebar-hover: rgba(225, 60, 57, 0.15);
+  --admin-sidebar-text: rgba(254, 254, 254, 0.65);
+  --admin-sidebar-active: #e13c39;
+  --admin-sidebar-logo-bg: #42090c;
+  --admin-sidebar-logo-text: #ffffff;
+}
+
+html[data-theme='volcano'] {
+  --admin-bg-sidebar: #2b0e05;
+  --admin-sidebar-hover: rgba(232, 95, 51, 0.15);
+  --admin-sidebar-text: rgba(254, 254, 254, 0.65);
+  --admin-sidebar-active: #e85f33;
+  --admin-sidebar-logo-bg: #441708;
+  --admin-sidebar-logo-text: #ffffff;
+}
+
+html[data-theme='mingQing'] {
+  --admin-bg-sidebar: #032121;
+  --admin-sidebar-hover: rgba(89, 191, 193, 0.15);
+  --admin-sidebar-text: #7a80b4;
+  --admin-sidebar-active: #59bfc1;
+  --admin-sidebar-logo-bg: #053434;
+  --admin-sidebar-logo-text: #ffffff;
+}
+
+html[data-theme='auroraGreen'] {
+  --admin-bg-sidebar: #0b1e15;
+  --admin-sidebar-hover: rgba(96, 172, 128, 0.15);
+  --admin-sidebar-text: #7a80b4;
+  --admin-sidebar-active: #60ac80;
+  --admin-sidebar-logo-bg: #112f21;
+  --admin-sidebar-logo-text: #ffffff;
+}
+
+/* 暗色 x 亮白主题：整套侧栏翻成暗底（其余 7 套主题本身就是暗底，无需翻转）。
+   权重 (0,2,1) 高于上面的 html[data-theme='light'](0,1,1)，且必须放在其后。
+   运行时 useDataThemeChange 会以行内变量写同样一组值（行内优先级更高，
+   只加这里不够），两处必须同步，否则首屏与切换后会不一致。 */
+html.dark[data-theme='light'] {
+  --admin-bg-sidebar: #1c1c1c;
+  --admin-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --admin-sidebar-text: rgba(255, 255, 255, 0.65);
+  --admin-sidebar-logo-bg: #141414;
+  --admin-sidebar-logo-text: #ffffff;
+}

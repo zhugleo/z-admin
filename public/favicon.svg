@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="z-admin">
+  <title>z-admin</title>
+  <circle cx="64" cy="64" r="62" fill="#17110E" />
+  <g transform="translate(64 64) scale(.94) translate(-68 -65.1)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="17">
+    <path d="M33 41 C57 34 79 34 95 41 C75 60 52 73 33 90 C55 96 79 96 97 90" stroke="#F5A03A" transform="translate(6 6)" />
+    <path d="M33 41 C57 34 79 34 95 41 C75 60 52 73 33 90 C55 96 79 96 97 90" stroke="#F7EFE2" />
+  </g>
+</svg>

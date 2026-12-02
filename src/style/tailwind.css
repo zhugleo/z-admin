@@ -1,0 +1,83 @@
+/**
+ * 第 2 层：Tailwind4 @theme 出口（唯一色值出口）
+ *
+ * 把第 1 层的 --admin-* 语义变量映射为 --color-* / --radius-* / --shadow-*，
+ * 从而生成 text-primary / bg-bg-page / border-border-base 等工具类。
+ * 权威令牌表见 docs/theme/tokens.md §5。
+ *
+ * 为何拆成三条 @import 而不用 `@import 'tailwindcss'`：
+ * viewuiplus.css 是未分层样式，其中有一条元素级重置
+ * `article,aside,blockquote,div,...,p,section,td,ul{margin:0;padding:0}`。
+ * 级联规则是「未分层优先于任何 @layer」，因此工具类若留在 @layer utilities，
+ * mt-* / p-* / mb-* 这类间距工具类会被该重置静默吃掉（写了类却没有间距）。
+ * 故 theme / preflight 仍入层（保持被组件库覆盖的既有行为），
+ * utilities 不入层：类选择器权重天然高于元素选择器，间距工具类恢复正常。
+ */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* 主题色 */
+  --color-primary: var(--admin-color-primary);
+  --color-primary-hover: var(--admin-color-primary-hover);
+  --color-primary-light: var(--admin-color-primary-light);
+  --color-success: var(--admin-color-success);
+  --color-warning: var(--admin-color-warning);
+  --color-danger: var(--admin-color-danger);
+  --color-info: var(--admin-color-info);
+
+  /* 背景 */
+  --color-bg-page: var(--admin-bg-page);
+  --color-bg-container: var(--admin-bg-container);
+  --color-bg-elevated: var(--admin-bg-elevated);
+  --color-bg-hover: var(--admin-bg-hover);
+  --color-bg-active: var(--admin-bg-active);
+  --color-bg-sidebar: var(--admin-bg-sidebar);
+  --color-bg-mask: var(--admin-bg-mask);
+
+  /* 文字 */
+  --color-text-primary: var(--admin-text-primary);
+  --color-text-regular: var(--admin-text-regular);
+  --color-text-secondary: var(--admin-text-secondary);
+  --color-text-placeholder: var(--admin-text-placeholder);
+  --color-text-inverse: var(--admin-text-inverse);
+
+  /* 边框 */
+  --color-border-base: var(--admin-border-base);
+  --color-border-light: var(--admin-border-light);
+  --color-border-dark: var(--admin-border-dark);
+
+  /* 侧栏导航语义（随 8 套主题切换，由 tokens.css / useDataThemeChange 覆写） */
+  --color-sidebar-text: var(--admin-sidebar-text);
+  --color-sidebar-hover: var(--admin-sidebar-hover);
+  --color-sidebar-active: var(--admin-sidebar-active);
+  --color-sidebar-logo-bg: var(--admin-sidebar-logo-bg);
+  --color-sidebar-logo-text: var(--admin-sidebar-logo-text);
+
+  /* 圆角 / 阴影 */
+  --radius-sm: var(--admin-radius-sm);
+  --radius-md: var(--admin-radius-md);
+  --radius-lg: var(--admin-radius-lg);
+  --radius-round: var(--admin-radius-round);
+  --shadow-sm: var(--admin-shadow-sm);
+  --shadow-md: var(--admin-shadow-md);
+  --shadow-lg: var(--admin-shadow-lg);
+  --shadow-header: var(--admin-shadow-header);
+  --shadow-sider: var(--admin-shadow-sider);
+  --shadow-tag: var(--admin-shadow-tag);
+  --shadow-card: var(--admin-shadow-card, none);
+}
+
+/* Tailwind v4 默认边框色为 currentColor，补兼容样式使 border 默认走语义边框色 */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--admin-border-base, currentColor);
+  }
+}

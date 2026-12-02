@@ -1,0 +1,26 @@
+# 依赖
+node_modules/
+
+# vsCode插件
+.history/
+
+# 构建产物
+dist/
+coverage/
+# 覆盖率报告可能写到自定义目录（如 --coverage.reportsDirectory=coverage-p4），统一忽略
+coverage-*/
+playwright-report/
+test-results/
+wiki/.vitepress/dist/
+wiki/.vitepress/cache/
+
+# 日志与本地文件
+*.log
+*.local
+.DS_Store
+
+# 工具缓存
+.cache/
+.eslintcache
+.stylelintcache
+

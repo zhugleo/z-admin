@@ -1,0 +1,437 @@
+.ivu-tag {
+  display: inline-block;
+  height: 22px;
+  line-height: 22px;
+  margin: 2px 4px 2px 0;
+  padding: 0 8px;
+  border: 1px solid #e8eaec;
+  border-radius: 3px;
+  background: #f7f7f7;
+  font-size: 12px;
+  vertical-align: middle;
+  opacity: 1;
+  overflow: hidden;
+}
+.ivu-tag-size-large {
+  height: 32px;
+  line-height: 32px;
+  padding: 0 12px;
+}
+.ivu-tag-size-medium {
+  height: 28px;
+  line-height: 28px;
+  padding: 0 10px;
+}
+.ivu-tag:not(.ivu-tag-border):not(.ivu-tag-dot):not(.ivu-tag-checked) {
+  background: transparent;
+  border-color: transparent;
+  color: #515a6e;
+}
+.ivu-tag:not(.ivu-tag-border):not(.ivu-tag-dot):not(.ivu-tag-checked) .ivu-icon-ios-close {
+  color: #515a6e !important;
+}
+.ivu-tag-checkable {
+  cursor: pointer;
+}
+.ivu-tag-color-error {
+  color: #ed4014 !important;
+  border-color: #ed4014;
+}
+.ivu-tag-color-success {
+  color: #19be6b !important;
+  border-color: #19be6b;
+}
+.ivu-tag-color-primary {
+  color: #2D8cF0 !important;
+  border-color: #2D8cF0;
+}
+.ivu-tag-color-warning {
+  color: #ff9900 !important;
+  border-color: #ff9900;
+}
+.ivu-tag-color-white {
+  color: #ffffff !important;
+}
+.ivu-tag-dot {
+  height: 32px;
+  line-height: 32px;
+  border: 1px solid #e8eaec !important;
+  color: #515a6e !important;
+  background: #fff !important;
+  padding: 0 12px;
+}
+.ivu-tag-dot-inner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #e8eaec;
+  position: relative;
+  top: 1px;
+}
+.ivu-tag-dot .ivu-icon-ios-close {
+  color: #666 !important;
+  margin-left: 12px !important;
+}
+.ivu-tag-border {
+  height: 24px;
+  line-height: 24px;
+  border: 1px solid #e8eaec;
+  color: #e8eaec;
+  background: #fff !important;
+  position: relative;
+}
+.ivu-tag-border .ivu-icon-ios-close {
+  color: #666;
+  margin-left: 12px !important;
+}
+.ivu-tag-border:after {
+  content: "";
+  display: none;
+  width: 1px;
+  background: currentColor;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 22px;
+}
+.ivu-tag-border.ivu-tag-closable:after {
+  display: block;
+}
+.ivu-tag-border.ivu-tag-closable .ivu-icon-ios-close {
+  margin-left: 18px !important;
+  left: 4px;
+  top: -1px;
+}
+.ivu-tag-border.ivu-tag-primary {
+  color: #2D8cF0 !important;
+  border: 1px solid #2D8cF0 !important;
+}
+.ivu-tag-border.ivu-tag-primary:after {
+  background: #2D8cF0;
+}
+.ivu-tag-border.ivu-tag-primary .ivu-icon-ios-close {
+  color: #2D8cF0 !important;
+}
+.ivu-tag-border.ivu-tag-success {
+  color: #19be6b !important;
+  border: 1px solid #19be6b !important;
+}
+.ivu-tag-border.ivu-tag-success:after {
+  background: #19be6b;
+}
+.ivu-tag-border.ivu-tag-success .ivu-icon-ios-close {
+  color: #19be6b !important;
+}
+.ivu-tag-border.ivu-tag-warning {
+  color: #ff9900 !important;
+  border: 1px solid #ff9900 !important;
+}
+.ivu-tag-border.ivu-tag-warning:after {
+  background: #ff9900;
+}
+.ivu-tag-border.ivu-tag-warning .ivu-icon-ios-close {
+  color: #ff9900 !important;
+}
+.ivu-tag-border.ivu-tag-error {
+  color: #ed4014 !important;
+  border: 1px solid #ed4014 !important;
+}
+.ivu-tag-border.ivu-tag-error:after {
+  background: #ed4014;
+}
+.ivu-tag-border.ivu-tag-error .ivu-icon-ios-close {
+  color: #ed4014 !important;
+}
+.ivu-tag-text {
+  color: #515a6e;
+}
+.ivu-tag-text a:first-child:last-child {
+  display: inline-block;
+  margin: 0 -8px;
+  padding: 0 8px;
+}
+.ivu-tag .ivu-icon-ios-close {
+  display: inline-block;
+  font-size: 14px;
+  font-size: 20px \9;
+  transform: scale(1.42857143) rotate(0deg);
+  cursor: pointer;
+  margin-left: 2px;
+  color: #666;
+  opacity: 0.66;
+  position: relative;
+  top: -1px;
+}
+:root .ivu-tag .ivu-icon-ios-close {
+  font-size: 14px;
+}
+.ivu-tag .ivu-icon-ios-close:hover {
+  opacity: 1;
+}
+.ivu-tag-primary,
+.ivu-tag-success,
+.ivu-tag-warning,
+.ivu-tag-error {
+  border: 0;
+}
+.ivu-tag-primary,
+.ivu-tag-success,
+.ivu-tag-warning,
+.ivu-tag-error,
+.ivu-tag-primary a,
+.ivu-tag-success a,
+.ivu-tag-warning a,
+.ivu-tag-error a,
+.ivu-tag-primary a:hover,
+.ivu-tag-success a:hover,
+.ivu-tag-warning a:hover,
+.ivu-tag-error a:hover,
+.ivu-tag-primary .ivu-icon-ios-close,
+.ivu-tag-success .ivu-icon-ios-close,
+.ivu-tag-warning .ivu-icon-ios-close,
+.ivu-tag-error .ivu-icon-ios-close,
+.ivu-tag-primary .ivu-icon-ios-close:hover,
+.ivu-tag-success .ivu-icon-ios-close:hover,
+.ivu-tag-warning .ivu-icon-ios-close:hover,
+.ivu-tag-error .ivu-icon-ios-close:hover {
+  color: #fff;
+}
+.ivu-tag-primary,
+.ivu-tag-primary.ivu-tag-dot .ivu-tag-dot-inner {
+  background: #2D8cF0;
+}
+.ivu-tag-success,
+.ivu-tag-success.ivu-tag-dot .ivu-tag-dot-inner {
+  background: #19be6b;
+}
+.ivu-tag-warning,
+.ivu-tag-warning.ivu-tag-dot .ivu-tag-dot-inner {
+  background: #ff9900;
+}
+.ivu-tag-error,
+.ivu-tag-error.ivu-tag-dot .ivu-tag-dot-inner {
+  background: #ed4014;
+}
+.ivu-tag-pink {
+  line-height: 20px;
+  background: #fff0f6;
+  border-color: #ffadd2;
+}
+.ivu-tag-pink .ivu-tag-text {
+  color: #eb2f96 !important;
+}
+.ivu-tag-pink.ivu-tag-dot {
+  line-height: 32px;
+}
+.ivu-tag-size-large.ivu-tag-pink {
+  line-height: 30px;
+}
+.ivu-tag-size-medium.ivu-tag-pink {
+  line-height: 26px;
+}
+.ivu-tag-magenta {
+  line-height: 20px;
+  background: #fff0f6;
+  border-color: #ffadd2;
+}
+.ivu-tag-magenta .ivu-tag-text {
+  color: #eb2f96 !important;
+}
+.ivu-tag-magenta.ivu-tag-dot {
+  line-height: 32px;
+}
+.ivu-tag-size-large.ivu-tag-magenta {
+  line-height: 30px;
+}
+.ivu-tag-size-medium.ivu-tag-magenta {
+  line-height: 26px;
+}
+.ivu-tag-red {
+  line-height: 20px;
+  background: #fff1f0;
+  border-color: #ffa39e;
+}
+.ivu-tag-red .ivu-tag-text {
+  color: #f5222d !important;
+}
+.ivu-tag-red.ivu-tag-dot {
+  line-height: 32px;
+}
+.ivu-tag-size-large.ivu-tag-red {
+  line-height: 30px;
+}
+.ivu-tag-size-medium.ivu-tag-red {
+  line-height: 26px;
+}
+.ivu-tag-volcano {
+  line-height: 20px;
+  background: #fff2e8;
+  border-color: #ffbb96;
+}
+.ivu-tag-volcano .ivu-tag-text {
+  color: #fa541c !important;
+}
+.ivu-tag-volcano.ivu-tag-dot {
+  line-height: 32px;
+}
+.ivu-tag-size-large.ivu-tag-volcano {
+  line-height: 30px;
+}
+.ivu-tag-size-medium.ivu-tag-volcano {
+  line-height: 26px;
+}
+.ivu-tag-orange {
+  line-height: 20px;
+  background: #fff7e6;
+  border-color: #ffd591;
+}
+.ivu-tag-orange .ivu-tag-text {
+  color: #fa8c16 !important;
+}
+.ivu-tag-orange.ivu-tag-dot {
+  line-height: 32px;
+}
+.ivu-tag-size-large.ivu-tag-orange {
+  line-height: 30px;
+}
+.ivu-tag-size-medium.ivu-tag-orange {
+  line-height: 26px;
+}
+.ivu-tag-yellow {
+  line-height: 20px;
+  background: #feffe6;
+  border-color: #fffb8f;
+}
+.ivu-tag-yellow .ivu-tag-text {
+  color: #fadb14 !important;
+}
+.ivu-tag-yellow.ivu-tag-dot {
+  line-height: 32px;
+}
+.ivu-tag-size-large.ivu-tag-yellow {
+  line-height: 30px;
+}
+.ivu-tag-size-medium.ivu-tag-yellow {
+  line-height: 26px;
+}
+.ivu-tag-gold {
+  line-height: 20px;
+  background: #fffbe6;
+  border-color: #ffe58f;
+}
+.ivu-tag-gold .ivu-tag-text {
+  color: #faad14 !important;
+}
+.ivu-tag-gold.ivu-tag-dot {
+  line-height: 32px;
+}
+.ivu-tag-size-large.ivu-tag-gold {
+  line-height: 30px;
+}
+.ivu-tag-size-medium.ivu-tag-gold {
+  line-height: 26px;
+}
+.ivu-tag-cyan {
+  line-height: 20px;
+  background: #e6fffb;
+  border-color: #87e8de;
+}
+.ivu-tag-cyan .ivu-tag-text {
+  color: #13c2c2 !important;
+}
+.ivu-tag-cyan.ivu-tag-dot {
+  line-height: 32px;
+}
+.ivu-tag-size-large.ivu-tag-cyan {
+  line-height: 30px;
+}
+.ivu-tag-size-medium.ivu-tag-cyan {
+  line-height: 26px;
+}
+.ivu-tag-lime {
+  line-height: 20px;
+  background: #fcffe6;
+  border-color: #eaff8f;
+}
+.ivu-tag-lime .ivu-tag-text {
+  color: #a0d911 !important;
+}
+.ivu-tag-lime.ivu-tag-dot {
+  line-height: 32px;
+}
+.ivu-tag-size-large.ivu-tag-lime {
+  line-height: 30px;
+}
+.ivu-tag-size-medium.ivu-tag-lime {
+  line-height: 26px;
+}
+.ivu-tag-green {
+  line-height: 20px;
+  background: #f6ffed;
+  border-color: #b7eb8f;
+}
+.ivu-tag-green .ivu-tag-text {
+  color: #52c41a !important;
+}
+.ivu-tag-green.ivu-tag-dot {
+  line-height: 32px;
+}
+.ivu-tag-size-large.ivu-tag-green {
+  line-height: 30px;
+}
+.ivu-tag-size-medium.ivu-tag-green {
+  line-height: 26px;
+}
+.ivu-tag-blue {
+  line-height: 20px;
+  background: #e6f7ff;
+  border-color: #91d5ff;
+}
+.ivu-tag-blue .ivu-tag-text {
+  color: #1890ff !important;
+}
+.ivu-tag-blue.ivu-tag-dot {
+  line-height: 32px;
+}
+.ivu-tag-size-large.ivu-tag-blue {
+  line-height: 30px;
+}
+.ivu-tag-size-medium.ivu-tag-blue {
+  line-height: 26px;
+}
+.ivu-tag-geekblue {
+  line-height: 20px;
+  background: #f0f5ff;
+  border-color: #adc6ff;
+}
+.ivu-tag-geekblue .ivu-tag-text {
+  color: #2f54eb !important;
+}
+.ivu-tag-geekblue.ivu-tag-dot {
+  line-height: 32px;
+}
+.ivu-tag-size-large.ivu-tag-geekblue {
+  line-height: 30px;
+}
+.ivu-tag-size-medium.ivu-tag-geekblue {
+  line-height: 26px;
+}
+.ivu-tag-purple {
+  line-height: 20px;
+  background: #f9f0ff;
+  border-color: #d3adf7;
+}
+.ivu-tag-purple .ivu-tag-text {
+  color: #722ed1 !important;
+}
+.ivu-tag-purple.ivu-tag-dot {
+  line-height: 32px;
+}
+.ivu-tag-size-large.ivu-tag-purple {
+  line-height: 30px;
+}
+.ivu-tag-size-medium.ivu-tag-purple {
+  line-height: 26px;
+}

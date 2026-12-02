@@ -1,0 +1,203 @@
+.ivu-list {
+  position: relative;
+}
+.ivu-list-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ivu-list-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+}
+.ivu-list-item-content {
+  color: #515a6e;
+}
+.ivu-list-item-meta {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  font-size: 0;
+}
+.ivu-list-item-meta-avatar {
+  margin-right: 16px;
+}
+.ivu-list-item-meta-content {
+  flex: 1 0;
+}
+.ivu-list-item-meta-title {
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: #515a6e;
+  font-size: 14px;
+  line-height: 22px;
+}
+.ivu-list-item-meta-title > a {
+  color: #515a6e;
+  transition: all 0.2s;
+}
+.ivu-list-item-meta-title > a:hover {
+  color: #2d8cf0;
+}
+.ivu-list-item-meta-description {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+  line-height: 22px;
+}
+.ivu-list-item-action {
+  flex: 0 0 auto;
+  margin-left: 48px;
+  padding: 0;
+  font-size: 0;
+  list-style: none;
+}
+.ivu-list-item-action > li {
+  position: relative;
+  display: inline-block;
+  padding: 0 8px;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+  cursor: pointer;
+}
+.ivu-list-item-action > li:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 1px;
+  height: 14px;
+  margin-top: -7px;
+  background-color: #e8eaec;
+}
+.ivu-list-item-action > li:first-child {
+  padding-left: 0;
+}
+.ivu-list-item-action > li:last-child:after {
+  display: none;
+}
+.ivu-list-header {
+  background: transparent;
+}
+.ivu-list-footer {
+  background: transparent;
+}
+.ivu-list-header,
+.ivu-list-footer {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.ivu-list-split .ivu-list-item {
+  border-bottom: 1px solid #e8eaec;
+}
+.ivu-list-split .ivu-list-item:last-child {
+  border-bottom: none;
+}
+.ivu-list-split .ivu-list-header {
+  border-bottom: 1px solid #e8eaec;
+}
+.ivu-list-split .ivu-list-footer {
+  border-top: 1px solid #e8eaec;
+}
+.ivu-list-large .ivu-list-item {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.ivu-list-small .ivu-list-item {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.ivu-list-vertical .ivu-list-item {
+  align-items: initial;
+}
+.ivu-list-vertical .ivu-list-item-main {
+  display: block;
+  flex: 1;
+}
+.ivu-list-vertical .ivu-list-item-extra {
+  margin-left: 40px;
+}
+.ivu-list-vertical .ivu-list-item-meta {
+  margin-bottom: 16px;
+}
+.ivu-list-vertical .ivu-list-item-meta-title {
+  margin-bottom: 12px;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 16px;
+  line-height: 24px;
+}
+.ivu-list-vertical .ivu-list-item-action {
+  margin-top: 16px;
+  margin-left: auto;
+}
+.ivu-list-vertical .ivu-list-item-action > li {
+  padding: 0 16px;
+}
+.ivu-list-vertical .ivu-list-item-action > li:first-child {
+  padding-left: 0;
+}
+.ivu-list-item-no-flex {
+  display: block;
+}
+.ivu-list:not(.ivu-list-vertical) .ivu-list-item-no-flex .ivu-list-item-action {
+  float: right;
+}
+.ivu-list-bordered {
+  border: 1px solid #dcdee2;
+  border-radius: 6px;
+}
+.ivu-list-bordered .ivu-list-header {
+  padding-right: 24px;
+  padding-left: 24px;
+}
+.ivu-list-bordered .ivu-list-footer {
+  padding-right: 24px;
+  padding-left: 24px;
+}
+.ivu-list-bordered .ivu-list-item {
+  padding-right: 24px;
+  padding-left: 24px;
+  border-bottom: 1px solid #e8eaec;
+}
+.ivu-list-bordered .ivu-list-pagination {
+  margin: 16px 24px;
+}
+.ivu-list-bordered.ivu-list-small .ivu-list-item {
+  padding-right: 16px;
+  padding-left: 16px;
+}
+.ivu-list-bordered.ivu-list-small .ivu-list-header,
+.ivu-list-bordered.ivu-list-small .ivu-list-footer {
+  padding: 8px 16px;
+}
+.ivu-list-bordered.ivu-list-large .ivu-list-header,
+.ivu-list-bordered.ivu-list-large .ivu-list-footer {
+  padding: 16px 24px;
+}
+@media screen and (max-width: 768px) {
+  .ivu-list-item-action {
+    margin-left: 24px;
+  }
+  .ivu-list-vertical .ivu-list-item-extra {
+    margin-left: 24px;
+  }
+}
+@media screen and (max-width: 576px) {
+  .ivu-list-item {
+    flex-wrap: wrap;
+  }
+  .ivu-list-item-action {
+    margin-left: 12px;
+  }
+  .ivu-list-vertical .ivu-list-item {
+    flex-wrap: wrap-reverse;
+  }
+  .ivu-list-vertical .ivu-list-item-main {
+    min-width: 220px;
+  }
+  .ivu-list-vertical .ivu-list-item-extra {
+    margin: auto auto 16px;
+  }
+}

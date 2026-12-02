@@ -1,0 +1,513 @@
+.ivu-table {
+  width: inherit;
+  height: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  color: #515a6e;
+  font-size: 14px;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+.ivu-table-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+.ivu-table-wrapper-with-border {
+  border: 1px solid #dcdee2;
+  border-bottom: 0;
+  border-right: 0;
+}
+.ivu-table-summary {
+  border-top: 1px solid #e8eaec;
+}
+.ivu-table-summary tr td {
+  background-color: #f8f8f9;
+}
+.ivu-table-with-summary .ivu-table-tbody tr:last-child td {
+  border-bottom: none;
+}
+.ivu-table-resize-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  border-right: 1px dashed #e8eaec;
+}
+.ivu-table-hide {
+  opacity: 0;
+}
+.ivu-table:before {
+  content: '';
+  width: 100%;
+  height: 1px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background-color: #dcdee2;
+  z-index: 4;
+}
+.ivu-table-border:after {
+  content: '';
+  width: 1px;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #dcdee2;
+  z-index: 3;
+}
+.ivu-table-title,
+.ivu-table-footer {
+  height: 48px;
+  line-height: 48px;
+  border-bottom: 1px solid #e8eaec;
+}
+.ivu-table-footer {
+  border-bottom: none;
+}
+.ivu-table-header {
+  overflow: hidden;
+}
+.ivu-table-header thead tr th {
+  position: relative;
+  height: 100%;
+  padding: 8px 0;
+}
+.ivu-table-header-resizable {
+  position: absolute;
+  width: 10px;
+  height: 100%;
+  bottom: 0;
+  right: -5px;
+  cursor: col-resize;
+  z-index: 1;
+}
+.ivu-table-overflowX {
+  overflow-x: scroll;
+}
+.ivu-table-overflowY {
+  overflow-y: scroll;
+}
+.ivu-table-tip {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.ivu-table-with-fixed-top.ivu-table-with-footer .ivu-table-footer {
+  border-top: 1px solid #dcdee2;
+}
+.ivu-table-with-fixed-top.ivu-table-with-footer tbody tr:last-child td {
+  border-bottom: none;
+}
+.ivu-table th,
+.ivu-table td {
+  min-width: 0;
+  height: 48px;
+  box-sizing: border-box;
+  text-align: left;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  border-bottom: 1px solid #e8eaec;
+}
+.ivu-table th {
+  height: 40px;
+  white-space: nowrap;
+  overflow: hidden;
+  background-color: #f8f8f9;
+}
+.ivu-table td {
+  background-color: #fff;
+  transition: background-color 0.2s ease-in-out;
+}
+th.ivu-table-column-left,
+td.ivu-table-column-left {
+  text-align: left;
+}
+th.ivu-table-column-center,
+td.ivu-table-column-center {
+  text-align: center;
+}
+th.ivu-table-column-right,
+td.ivu-table-column-right {
+  text-align: right;
+}
+.ivu-table table {
+  table-layout: fixed;
+}
+.ivu-table-border th,
+.ivu-table-border td {
+  border-right: 1px solid #e8eaec;
+}
+.ivu-table-cell {
+  padding-left: 18px;
+  padding-right: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: break-all;
+  box-sizing: border-box;
+}
+.ivu-table-cell-ellipsis {
+  word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ivu-table-cell-tooltip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.ivu-table-cell-tooltip-content {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ivu-table-cell-with-expand {
+  height: 47px;
+  line-height: 47px;
+  padding: 0;
+  text-align: center;
+}
+.ivu-table-cell-expand {
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+.ivu-table-cell-expand i {
+  font-size: 14px;
+}
+.ivu-table-cell-expand-expanded {
+  transform: rotate(90deg);
+}
+.ivu-table-cell-sort {
+  cursor: pointer;
+  user-select: none;
+}
+.ivu-table-cell-with-selection .ivu-checkbox-wrapper {
+  margin-right: 0;
+}
+.ivu-table-cell-tree {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #dcdee2;
+  border-radius: 2px;
+  background-color: #fff;
+  line-height: 12px;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+.ivu-table-cell-tree-empty {
+  cursor: default;
+  color: transparent;
+  background-color: transparent;
+  border-color: transparent;
+}
+.ivu-table-cell-tree:hover {
+  color: #2d8cf0;
+  border-color: #2d8cf0;
+}
+.ivu-table-cell-tree-empty:hover {
+  color: transparent;
+  border-color: transparent;
+}
+.ivu-table-cell-tree-loading {
+  cursor: default;
+  background-color: transparent;
+  border-color: transparent;
+}
+.ivu-table-cell-tree-loading:hover {
+  border-color: transparent;
+}
+.ivu-table-cell-tree-level {
+  display: inline-block;
+  height: 16px;
+}
+.ivu-table-cell-slot-inline {
+  display: inline;
+}
+.ivu-table-cell-slot-inline-block {
+  display: inline-block;
+}
+.ivu-table-hidden {
+  visibility: hidden;
+}
+th .ivu-table-cell {
+  display: inline-block;
+  word-wrap: normal;
+  vertical-align: middle;
+}
+td.ivu-table-expanded-cell {
+  padding: 20px 50px;
+  background: #f8f8f9;
+}
+.ivu-table-stripe .ivu-table-body tr:nth-child(2n) td,
+.ivu-table-stripe .ivu-table-fixed-body tr:nth-child(2n) td {
+  background-color: #f8f8f9;
+}
+.ivu-table-stripe .ivu-table-body tr.ivu-table-row-hover td,
+.ivu-table-stripe .ivu-table-fixed-body tr.ivu-table-row-hover td {
+  background-color: #ebf7ff;
+}
+tr.ivu-table-row-hover td {
+  background-color: #ebf7ff;
+}
+.ivu-table-large {
+  font-size: 16px;
+}
+.ivu-table-large th {
+  height: 48px;
+}
+.ivu-table-large td {
+  height: 60px;
+}
+.ivu-table-large-title,
+.ivu-table-large-footer {
+  height: 60px;
+  line-height: 60px;
+}
+.ivu-table-large .ivu-table-cell-with-expand {
+  height: 59px;
+  line-height: 59px;
+}
+.ivu-table-large .ivu-table-cell-with-expand i {
+  font-size: 16px;
+}
+.ivu-table-small {
+  font-size: 12px;
+}
+.ivu-table-small th {
+  height: 32px;
+}
+.ivu-table-small td {
+  height: 40px;
+}
+.ivu-table-small-title,
+.ivu-table-small-footer {
+  height: 40px;
+  line-height: 40px;
+}
+.ivu-table-small .ivu-table-cell-with-expand {
+  height: 39px;
+  line-height: 39px;
+}
+.ivu-table-row-highlight td,
+tr.ivu-table-row-highlight.ivu-table-row-hover td,
+.ivu-table-stripe .ivu-table-body tr.ivu-table-row-highlight:nth-child(2n) td,
+.ivu-table-stripe .ivu-table-fixed-body tr.ivu-table-row-highlight:nth-child(2n) td {
+  background-color: #ebf7ff;
+}
+.ivu-table-fixed,
+.ivu-table-fixed-right {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.ivu-table-fixed::before,
+.ivu-table-fixed-right::before {
+  content: '';
+  width: 100%;
+  height: 1px;
+  background-color: #dcdee2;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 4;
+}
+.ivu-table-fixed-right {
+  top: 0;
+  left: auto;
+  right: 0;
+}
+.ivu-table-fixed.ivu-table-fixed-shadow {
+  box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.2);
+}
+.ivu-table-fixed-right.ivu-table-fixed-shadow {
+  box-shadow: -2px 0 6px -2px rgba(0, 0, 0, 0.2);
+}
+.ivu-table-fixed-right-header {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  background-color: #f8f8f9;
+  border-top: 1px solid #dcdee2;
+  border-bottom: 1px solid #e8eaec;
+}
+.ivu-table-fixed-header {
+  overflow: hidden;
+}
+.ivu-table-fixed-header thead tr th {
+  position: relative;
+  height: 100%;
+  padding: 8px 0;
+}
+.ivu-table-fixed-body {
+  overflow: hidden;
+  position: relative;
+  z-index: 3;
+}
+.ivu-table-fixed-shadow {
+  width: 1px;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  box-shadow: 1px 0 6px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  z-index: 1;
+}
+.ivu-table-sort {
+  display: inline-block;
+  width: 14px;
+  height: 12px;
+  margin-top: -1px;
+  vertical-align: middle;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+.ivu-table-sort i {
+  display: block;
+  height: 6px;
+  line-height: 6px;
+  overflow: hidden;
+  position: absolute;
+  color: #c5c8ce;
+  transition: color 0.2s ease-in-out;
+  font-size: 16px;
+}
+.ivu-table-sort i:hover {
+  color: inherit;
+}
+.ivu-table-sort i.on {
+  color: #2d8cf0;
+}
+.ivu-table-sort i:first-child {
+  top: 0;
+}
+.ivu-table-sort i:last-child {
+  bottom: 0;
+}
+.ivu-table-filter {
+  display: inline-block;
+  cursor: pointer;
+  position: relative;
+}
+.ivu-table-filter i {
+  color: #c5c8ce;
+  transition: color 0.2s ease-in-out;
+}
+.ivu-table-filter i:hover {
+  color: inherit;
+}
+.ivu-table-filter i.on {
+  color: #2d8cf0;
+}
+.ivu-table-filter-list {
+  padding: 8px 0 0;
+}
+.ivu-table-filter-list-item {
+  padding: 0 12px 8px;
+}
+.ivu-table-filter-list-item .ivu-checkbox-wrapper + .ivu-checkbox-wrapper {
+  margin: 0;
+}
+.ivu-table-filter-list-item label {
+  display: block;
+}
+.ivu-table-filter-list-item label > span {
+  margin-right: 4px;
+}
+.ivu-table-filter-list ul {
+  padding-bottom: 8px;
+}
+.ivu-table-filter-list .ivu-table-filter-select-item {
+  margin: 0;
+  line-height: normal;
+  padding: 7px 16px;
+  clear: both;
+  color: #515a6e;
+  font-size: 14px !important;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+.ivu-table-filter-list .ivu-table-filter-select-item:hover {
+  background: #f3f3f3;
+}
+.ivu-table-filter-list .ivu-table-filter-select-item-focus {
+  background: #f3f3f3;
+}
+.ivu-table-filter-list .ivu-table-filter-select-item-disabled {
+  color: #c5c8ce;
+  cursor: not-allowed;
+}
+.ivu-table-filter-list .ivu-table-filter-select-item-disabled:hover {
+  color: #c5c8ce;
+  background-color: #fff;
+  cursor: not-allowed;
+}
+.ivu-table-filter-list .ivu-table-filter-select-item-selected,
+.ivu-table-filter-list .ivu-table-filter-select-item-selected:hover {
+  color: #2d8cf0;
+}
+.ivu-table-filter-list .ivu-table-filter-select-item-divided {
+  margin-top: 5px;
+  border-top: 1px solid #e8eaec;
+}
+.ivu-table-filter-list .ivu-table-filter-select-item-divided:before {
+  content: '';
+  height: 5px;
+  display: block;
+  margin: 0 -16px;
+  background-color: #fff;
+  position: relative;
+  top: -7px;
+}
+.ivu-table-filter-list .ivu-table-filter-select-item-enter {
+  color: #2d8cf0;
+  font-weight: bold;
+  float: right;
+}
+.ivu-table-filter-list .ivu-table-large .ivu-table-filter-select-item {
+  padding: 7px 16px 8px;
+  font-size: 14px !important;
+}
+@-moz-document url-prefix() {
+  .ivu-table-filter-list .ivu-table-filter-select-item {
+    white-space: normal;
+  }
+}
+.ivu-table-filter-footer {
+  padding: 4px;
+  border-top: 1px solid #e8eaec;
+  overflow: hidden;
+}
+.ivu-table-filter-footer button:first-child {
+  float: left;
+}
+.ivu-table-filter-footer button:last-child {
+  float: right;
+}
+.ivu-table-tip table {
+  width: 100%;
+}
+.ivu-table-tip table td {
+  text-align: center;
+}
+.ivu-table-expanded-hidden {
+  visibility: hidden;
+}
+.ivu-table-context-menu {
+  position: absolute;
+}
+.ivu-table-popper {
+  min-width: 0;
+  text-align: left;
+}
+.ivu-table-popper .ivu-poptip-body {
+  padding: 0;
+}

@@ -1,0 +1,17 @@
+.ivu-auto-complete .ivu-select-not-found {
+  display: none;
+}
+.ivu-auto-complete .ivu-icon-ios-close-circle {
+  display: none;
+  font-size: 14px;
+}
+.ivu-auto-complete:hover .ivu-icon-ios-close-circle {
+  display: inline-block;
+}
+.ivu-auto-complete.ivu-select-dropdown {
+  max-height: none;
+}
+.ivu-auto-complete:focus,
+.ivu-auto-complete div {
+  outline: none;
+}

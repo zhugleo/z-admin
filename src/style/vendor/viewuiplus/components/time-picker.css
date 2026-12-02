@@ -1,0 +1,131 @@
+.ivu-time-picker-cells {
+  min-width: 112px;
+}
+.ivu-time-picker-cells-with-seconds {
+  min-width: 168px;
+}
+.ivu-time-picker-cells-list {
+  width: 56px;
+  max-height: 144px;
+  float: left;
+  overflow: hidden;
+  border-left: 1px solid #e8eaec;
+  position: relative;
+}
+.ivu-time-picker-cells-list:hover {
+  overflow-y: auto;
+}
+.ivu-time-picker-cells-list:first-child {
+  border-left: none;
+  border-radius: 4px 0 0 4px;
+}
+.ivu-time-picker-cells-list:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.ivu-time-picker-cells-list ul {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 120px 0;
+  list-style: none;
+}
+.ivu-time-picker-cells-list ul li {
+  width: 100%;
+  height: 24px;
+  line-height: 24px;
+  margin: 0;
+  padding: 0 0 0 16px;
+  box-sizing: content-box;
+  text-align: left;
+  user-select: none;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.2s ease-in-out;
+}
+.ivu-time-picker-cells-cell:hover {
+  background: #f3f3f3;
+}
+.ivu-time-picker-cells-cell-disabled {
+  color: #c5c8ce;
+  cursor: not-allowed;
+}
+.ivu-time-picker-cells-cell-disabled:hover {
+  color: #c5c8ce;
+  background-color: #fff;
+  cursor: not-allowed;
+}
+.ivu-time-picker-cells-cell-selected,
+.ivu-time-picker-cells-cell-selected:hover {
+  color: #2d8cf0;
+  background: #f3f3f3;
+}
+.ivu-time-picker-cells-cell-focused {
+  background-color: #d5e8fc;
+}
+.ivu-time-picker-header {
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  border-bottom: 1px solid #e8eaec;
+}
+.ivu-time-picker-with-range .ivu-picker-panel-body {
+  min-width: 228px;
+}
+.ivu-time-picker-with-range .ivu-picker-panel-content {
+  float: left;
+  position: relative;
+}
+.ivu-time-picker-with-range .ivu-picker-panel-content:after {
+  content: '';
+  display: block;
+  width: 2px;
+  position: absolute;
+  top: 31px;
+  bottom: 0;
+  right: -2px;
+  background: #e8eaec;
+  z-index: 1;
+}
+.ivu-time-picker-with-range .ivu-picker-panel-content-right {
+  float: right;
+}
+.ivu-time-picker-with-range .ivu-picker-panel-content-right:after {
+  right: auto;
+  left: -2px;
+}
+.ivu-time-picker-with-range .ivu-time-picker-cells-list:first-child {
+  border-radius: 0;
+}
+.ivu-time-picker-with-range .ivu-time-picker-cells-list:last-child {
+  border-radius: 0;
+}
+.ivu-time-picker-with-range.ivu-time-picker-with-seconds .ivu-picker-panel-body {
+  min-width: 340px;
+}
+.ivu-picker-panel-content .ivu-picker-panel-content .ivu-time-picker-cells {
+  min-width: 216px;
+}
+.ivu-picker-panel-content .ivu-picker-panel-content .ivu-time-picker-cells-with-seconds {
+  min-width: 216px;
+}
+.ivu-picker-panel-content .ivu-picker-panel-content .ivu-time-picker-cells-with-seconds .ivu-time-picker-cells-list {
+  width: 216px / 3;
+}
+.ivu-picker-panel-content .ivu-picker-panel-content .ivu-time-picker-cells-with-seconds .ivu-time-picker-cells-list ul li {
+  padding: 0 0 0 28px;
+}
+.ivu-picker-panel-content .ivu-picker-panel-content .ivu-time-picker-cells-list {
+  width: 216px / 2;
+  max-height: 216px;
+}
+.ivu-picker-panel-content .ivu-picker-panel-content .ivu-time-picker-cells-list:first-child {
+  border-radius: 0;
+}
+.ivu-picker-panel-content .ivu-picker-panel-content .ivu-time-picker-cells-list:last-child {
+  border-radius: 0;
+}
+.ivu-picker-panel-content .ivu-picker-panel-content .ivu-time-picker-cells-list ul {
+  padding: 0 0 192px 0;
+}
+.ivu-picker-panel-content .ivu-picker-panel-content .ivu-time-picker-cells-list ul li {
+  padding: 0 0 0 46px;
+}

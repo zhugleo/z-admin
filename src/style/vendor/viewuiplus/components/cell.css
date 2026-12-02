@@ -1,0 +1,125 @@
+.ivu-cell {
+  position: relative;
+  overflow: hidden;
+}
+.ivu-cell-link,
+.ivu-cell-link:hover,
+.ivu-cell-link:active {
+  color: inherit;
+}
+.ivu-cell-icon {
+  display: inline-block;
+  margin-right: 4px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+.ivu-cell-icon:empty {
+  display: none;
+}
+.ivu-cell-main {
+  display: inline-block;
+  vertical-align: middle;
+}
+.ivu-cell-title {
+  line-height: 24px;
+  font-size: 14px;
+}
+.ivu-cell-label {
+  line-height: 1.2;
+  font-size: 12px;
+  color: #808695;
+}
+.ivu-cell-selected .ivu-cell-label {
+  color: inherit;
+}
+.ivu-cell-selected,
+.ivu-cell.ivu-cell-selected:hover {
+  background: #f0faff;
+}
+.ivu-cell-footer {
+  display: inline-block;
+  position: absolute;
+  transform: translateY(-50%);
+  top: 50%;
+  right: 16px;
+  color: #515a6e;
+}
+.ivu-cell-with-link .ivu-cell-footer {
+  right: 32px;
+}
+.ivu-cell-selected .ivu-cell-footer {
+  color: inherit;
+}
+.ivu-cell-arrow {
+  display: inline-block;
+  position: absolute;
+  transform: translateY(-50%);
+  top: 50%;
+  right: 16px;
+  font-size: 14px;
+}
+.ivu-cell:focus {
+  background: #f3f3f3;
+  outline: none;
+}
+.ivu-cell-selected:focus {
+  background: rgba(40, 123, 211, 0.91);
+}
+.ivu-cell {
+  margin: 0;
+  line-height: normal;
+  padding: 7px 16px;
+  clear: both;
+  color: #515a6e;
+  font-size: 14px !important;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+.ivu-cell:hover {
+  background: #f3f3f3;
+}
+.ivu-cell-focus {
+  background: #f3f3f3;
+}
+.ivu-cell-disabled {
+  color: #c5c8ce;
+  cursor: not-allowed;
+}
+.ivu-cell-disabled:hover {
+  color: #c5c8ce;
+  background-color: #fff;
+  cursor: not-allowed;
+}
+.ivu-cell-selected,
+.ivu-cell-selected:hover {
+  color: #2d8cf0;
+}
+.ivu-cell-divided {
+  margin-top: 5px;
+  border-top: 1px solid #e8eaec;
+}
+.ivu-cell-divided:before {
+  content: '';
+  height: 5px;
+  display: block;
+  margin: 0 -16px;
+  background-color: #fff;
+  position: relative;
+  top: -7px;
+}
+.ivu-cell-enter {
+  color: #2d8cf0;
+  font-weight: bold;
+  float: right;
+}
+.ivu-cell-large .ivu-cell {
+  padding: 7px 16px 8px;
+  font-size: 14px !important;
+}
+@-moz-document url-prefix() {
+  .ivu-cell {
+    white-space: normal;
+  }
+}

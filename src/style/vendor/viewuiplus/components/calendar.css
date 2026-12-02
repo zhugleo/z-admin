@@ -1,0 +1,53 @@
+.ivu-calendar-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid #e8eaec;
+}
+.ivu-calendar-header-title {
+  color: #17233d;
+  font-size: 18px;
+}
+.ivu-calendar-table {
+  table-layout: fixed;
+  width: 100%;
+}
+.ivu-calendar-table thead th {
+  padding: 24px 0 6px 6px;
+  text-align: left;
+  font-size: 14px;
+}
+.ivu-calendar-table td {
+  font-size: 14px;
+  border-bottom: 1px solid #e8eaec;
+  border-right: 1px solid #e8eaec;
+  vertical-align: top;
+}
+.ivu-calendar-table tr:first-child td {
+  border-top: 1px solid #e8eaec;
+}
+.ivu-calendar-table tr td:first-child {
+  border-left: 1px solid #e8eaec;
+}
+.ivu-calendar-table-day {
+  box-sizing: border-box;
+  height: 100px;
+  padding: 6px;
+  transition: background-color 0.2s ease-in-out;
+  cursor: pointer;
+}
+.ivu-calendar-table-day:hover {
+  background-color: #f0faff;
+}
+.ivu-calendar-table-day-other .ivu-calendar-table-day-title {
+  color: #c5c8ce;
+}
+.ivu-calendar-table-day-current {
+  background-color: #f0faff;
+}
+.ivu-calendar-table-day-current .ivu-calendar-table-day-title {
+  color: #2d8cf0;
+}
+.ivu-calendar-table-year {
+  padding-top: 24px;
+}

@@ -1,0 +1,62 @@
+.ivu-scroll-wrapper {
+  width: auto;
+  margin: 0 auto;
+  position: relative;
+  outline: none;
+}
+.ivu-scroll-container {
+  overflow-y: scroll;
+}
+@keyframes ani-stop-slide {
+  from {
+    overflow-y: hidden;
+    transform: translateZ(0);
+  }
+  to {
+    overflow-y: scroll;
+    transform: translateZ(0);
+  }
+}
+.ivu-scroll-container-loading {
+  animation: ani-stop-slide 1.5s;
+}
+.ivu-scroll-content {
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+.ivu-scroll-content-loading {
+  opacity: 0.5;
+}
+.ivu-scroll-loader {
+  text-align: center;
+  padding: 0;
+  transition: padding 0.5s;
+}
+.ivu-scroll-loader-wrapper {
+  padding: 5px 0;
+  height: 0;
+  background-color: inherit;
+  transform: scale(0);
+  transition: opacity 0.3s, transform 0.5s, height 0.5s;
+}
+.ivu-scroll-loader-wrapper-active {
+  height: 40px;
+  transform: scale(1);
+}
+@keyframes ani-demo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ivu-scroll-loader-wrapper .ivu-scroll-spinner {
+  position: relative;
+}
+.ivu-scroll-loader-wrapper .ivu-scroll-spinner-icon {
+  animation: ani-demo-spin 1s linear infinite;
+}

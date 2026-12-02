@@ -1,0 +1,47 @@
+.ivu-image {
+  display: inline-block;
+  position: relative;
+}
+.ivu-image-img,
+.ivu-image-error,
+.ivu-image-placeholder,
+.ivu-image-mark,
+.ivu-image-inner {
+  width: 100%;
+  height: 100%;
+}
+.ivu-image-inner {
+  position: relative;
+}
+.ivu-image-img {
+  vertical-align: middle;
+}
+.ivu-image-img-hidden {
+  visibility: hidden;
+}
+.ivu-image-cursor {
+  cursor: pointer;
+}
+.ivu-image-error,
+.ivu-image-placeholder,
+.ivu-image-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+}
+.ivu-image-mark {
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+  color: #FFF;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.ivu-image-inner:hover .ivu-image-mark {
+  opacity: 1;
+}

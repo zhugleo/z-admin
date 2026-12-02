@@ -1,0 +1,25 @@
+.ivu-breadcrumb {
+  color: #999;
+  font-size: 14px;
+}
+.ivu-breadcrumb a {
+  color: #515a6e;
+  transition: color 0.2s ease-in-out;
+}
+.ivu-breadcrumb a:hover {
+  color: #57a3f3;
+}
+.ivu-breadcrumb > span:last-child {
+  font-weight: bold;
+  color: #515a6e;
+}
+.ivu-breadcrumb > span:last-child .ivu-breadcrumb-item-separator {
+  display: none;
+}
+.ivu-breadcrumb-item-separator {
+  margin: 0 8px;
+  color: #dcdee2;
+}
+.ivu-breadcrumb-item-link > .ivu-icon + span {
+  margin-left: 4px;
+}

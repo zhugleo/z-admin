@@ -1,0 +1,7 @@
+.ivu-auth-prevent {
+  display: inline-block;
+  cursor: pointer;
+}
+.ivu-auth-prevent-no-match {
+  pointer-events: none;
+}

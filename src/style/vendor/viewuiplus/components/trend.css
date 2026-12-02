@@ -1,0 +1,30 @@
+.ivu-trend {
+  display: inline-block;
+}
+.ivu-trend-text {
+  vertical-align: middle;
+}
+.ivu-trend-colorful.ivu-trend-up .ivu-trend-flag {
+  color: #ed4014;
+}
+.ivu-trend-colorful.ivu-trend-down .ivu-trend-flag {
+  color: #19be6b;
+}
+.ivu-trend-reverse-color.ivu-trend-colorful.ivu-trend-up .ivu-trend-flag {
+  color: #19be6b;
+}
+.ivu-trend-reverse-color.ivu-trend-colorful.ivu-trend-down .ivu-trend-flag {
+  color: #ed4014;
+}
+.ivu-trend-colorful.ivu-trend-text-color.ivu-trend-up .ivu-trend-text {
+  color: #ed4014;
+}
+.ivu-trend-colorful.ivu-trend-text-color.ivu-trend-down .ivu-trend-text {
+  color: #19be6b;
+}
+.ivu-trend-reverse-color.ivu-trend-colorful.ivu-trend-text-color.ivu-trend-up .ivu-trend-text {
+  color: #19be6b;
+}
+.ivu-trend-reverse-color.ivu-trend-colorful.ivu-trend-text-color.ivu-trend-down .ivu-trend-text {
+  color: #ed4014;
+}

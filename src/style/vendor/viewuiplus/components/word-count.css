@@ -1,0 +1,6 @@
+.ivu-word-count {
+  display: inline-block;
+}
+.ivu-word-count-overflow {
+  color: #ed4014;
+}

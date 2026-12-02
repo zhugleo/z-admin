@@ -1,0 +1,109 @@
+.ivu-divider {
+  font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #515a6e;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #e8eaec;
+}
+.ivu-divider,
+.ivu-divider-vertical {
+  margin: 0 8px;
+  display: inline-block;
+  height: 0.9em;
+  width: 1px;
+  vertical-align: middle;
+  position: relative;
+  top: -0.06em;
+}
+.ivu-divider-horizontal {
+  display: block;
+  height: 1px;
+  width: 100%;
+  min-width: 100%;
+  margin: 24px 0;
+  clear: both;
+}
+.ivu-divider-horizontal.ivu-divider-with-text-center,
+.ivu-divider-horizontal.ivu-divider-with-text-left,
+.ivu-divider-horizontal.ivu-divider-with-text-right {
+  display: table;
+  white-space: nowrap;
+  text-align: center;
+  background: transparent;
+  font-weight: 500;
+  color: #17233d;
+  font-size: 16px;
+  margin: 16px 0;
+}
+.ivu-divider-horizontal.ivu-divider-with-text-center:before,
+.ivu-divider-horizontal.ivu-divider-with-text-left:before,
+.ivu-divider-horizontal.ivu-divider-with-text-right:before,
+.ivu-divider-horizontal.ivu-divider-with-text-center:after,
+.ivu-divider-horizontal.ivu-divider-with-text-left:after,
+.ivu-divider-horizontal.ivu-divider-with-text-right:after {
+  content: '';
+  display: table-cell;
+  top: 50%;
+  width: 50%;
+  border-top: 1px solid #e8eaec;
+  transform: translateY(50%);
+}
+.ivu-divider-horizontal.ivu-divider-small.ivu-divider-with-text-center,
+.ivu-divider-horizontal.ivu-divider-small.ivu-divider-with-text-left,
+.ivu-divider-horizontal.ivu-divider-small.ivu-divider-with-text-right {
+  font-size: 14px;
+  margin: 8px 0;
+}
+.ivu-divider-horizontal.ivu-divider-with-text-left .ivu-divider-inner-text,
+.ivu-divider-horizontal.ivu-divider-with-text-right .ivu-divider-inner-text {
+  display: inline-block;
+  padding: 0 10px;
+}
+.ivu-divider-horizontal.ivu-divider-with-text-left:before {
+  top: 50%;
+  width: 5%;
+}
+.ivu-divider-horizontal.ivu-divider-with-text-left:after {
+  top: 50%;
+  width: 95%;
+}
+.ivu-divider-horizontal.ivu-divider-with-text-right:before {
+  top: 50%;
+  width: 95%;
+}
+.ivu-divider-horizontal.ivu-divider-with-text-right:after {
+  top: 50%;
+  width: 5%;
+}
+.ivu-divider-inner-text {
+  display: inline-block;
+  padding: 0 24px;
+}
+.ivu-divider-dashed {
+  background: none;
+  border-top: 1px dashed #e8eaec;
+}
+.ivu-divider-horizontal.ivu-divider-with-text.ivu-divider-dashed,
+.ivu-divider-horizontal.ivu-divider-with-text-left.ivu-divider-dashed,
+.ivu-divider-horizontal.ivu-divider-with-text-right.ivu-divider-dashed {
+  border-top: 0;
+}
+.ivu-divider-horizontal.ivu-divider-with-text.ivu-divider-dashed:before,
+.ivu-divider-horizontal.ivu-divider-with-text-left.ivu-divider-dashed:before,
+.ivu-divider-horizontal.ivu-divider-with-text-right.ivu-divider-dashed:before,
+.ivu-divider-horizontal.ivu-divider-with-text.ivu-divider-dashed:after,
+.ivu-divider-horizontal.ivu-divider-with-text-left.ivu-divider-dashed:after,
+.ivu-divider-horizontal.ivu-divider-with-text-right.ivu-divider-dashed:after {
+  border-style: dashed none none;
+}
+.ivu-divider-plain.ivu-divider-with-text,
+.ivu-divider-plain.ivu-divider-with-text-left,
+.ivu-divider-plain.ivu-divider-with-text-right {
+  color: #515a6e;
+  font-weight: normal;
+  font-size: 14px;
+}

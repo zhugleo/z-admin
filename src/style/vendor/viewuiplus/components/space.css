@@ -1,0 +1,27 @@
+.ivu-space {
+  display: inline-flex;
+}
+.ivu-space-flex {
+  display: flex;
+}
+.ivu-space-vertical {
+  flex-direction: column;
+}
+.ivu-space-wrap {
+  flex-wrap: wrap;
+}
+.ivu-space-start {
+  align-items: flex-start;
+}
+.ivu-space-end {
+  align-items: flex-end;
+}
+.ivu-space-center {
+  align-items: center;
+}
+.ivu-space-baseline {
+  align-items: baseline;
+}
+.ivu-space-stretch {
+  align-items: stretch;
+}

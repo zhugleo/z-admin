@@ -1,0 +1,23 @@
+.ivu-back-top {
+  z-index: 10;
+  position: fixed;
+  cursor: pointer;
+  display: none;
+}
+.ivu-back-top.ivu-back-top-show {
+  display: block;
+}
+.ivu-back-top-inner {
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease-in-out;
+}
+.ivu-back-top-inner:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+.ivu-back-top i {
+  color: #fff;
+  font-size: 24px;
+  padding: 8px 12px;
+}

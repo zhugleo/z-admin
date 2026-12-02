@@ -1,0 +1,27 @@
+.ivu-description-list-title {
+  margin-bottom: 16px;
+  color: #17233d;
+  font-weight: 500;
+  font-size: 14px;
+}
+.ivu-description-term {
+  display: table-cell;
+  padding-bottom: 16px;
+  color: #17233d;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.ivu-description-detail {
+  display: table-cell;
+  width: 100%;
+  padding-bottom: 16px;
+  color: #515a6e;
+  line-height: 20px;
+}
+.ivu-description-list-vertical .ivu-description-term {
+  display: block;
+  padding-bottom: 8px;
+}
+.ivu-description-list-vertical .ivu-description-detail {
+  display: block;
+}

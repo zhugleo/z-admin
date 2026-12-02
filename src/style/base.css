@@ -1,0 +1,36 @@
+/**
+ * 全局基础样式（DESIGN.md §2.2 字体 / §2.1 背景分层 / §6 明暗主题）
+ *
+ * 为什么不用 @layer base：
+ * view-ui-plus 的 viewuiplus.css 是未分层（unlayered）样式，任何 @layer 内声明
+ * 在级联中都会输给它。本文件在 main.ts 中排在 viewuiplus.css 之后引入，
+ * 靠「同为未分层 + 源码顺序靠后」取胜，因此这里必须是裸规则。
+ *
+ * 只做三件事：字体栈与行高基准、body 背景/文字走令牌（消除暗色首屏白闪）、根容器高度。
+ * 不放任何组件样式——组件样式归 viewuiplus-bridge.css 与组件自身。
+ */
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family:
+    system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background-color: var(--admin-bg-page);
+  color: var(--admin-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 主题切换时避免出现未着色的中间帧 */
+html.dark body {
+  background-color: var(--admin-bg-page);
+  color: var(--admin-text-primary);
+}

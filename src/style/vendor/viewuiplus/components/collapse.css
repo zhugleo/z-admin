@@ -1,0 +1,55 @@
+.ivu-collapse {
+  background-color: #f7f7f7;
+  border-radius: 3px;
+  border: 1px solid #dcdee2;
+}
+.ivu-collapse-simple {
+  border-left: none;
+  border-right: none;
+  background-color: #fff;
+  border-radius: 0;
+}
+.ivu-collapse > .ivu-collapse-item {
+  border-top: 1px solid #dcdee2;
+}
+.ivu-collapse > .ivu-collapse-item:first-child {
+  border-top: 0;
+}
+.ivu-collapse > .ivu-collapse-item > .ivu-collapse-header {
+  height: 38px;
+  line-height: 38px;
+  padding-left: 16px;
+  color: #666;
+  cursor: pointer;
+  position: relative;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease-in-out;
+}
+.ivu-collapse > .ivu-collapse-item > .ivu-collapse-header > i {
+  transition: transform 0.2s ease-in-out;
+  margin-right: 14px;
+}
+.ivu-collapse > .ivu-collapse-item.ivu-collapse-item-active > .ivu-collapse-header {
+  border-bottom: 1px solid #dcdee2;
+}
+.ivu-collapse-simple > .ivu-collapse-item.ivu-collapse-item-active > .ivu-collapse-header {
+  border-bottom: 1px solid transparent;
+}
+.ivu-collapse > .ivu-collapse-item.ivu-collapse-item-active > .ivu-collapse-header > i {
+  transform: rotate(90deg);
+}
+.ivu-collapse-content {
+  color: #515a6e;
+  padding: 0 16px;
+  background-color: #fff;
+}
+.ivu-collapse-content > .ivu-collapse-content-box {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.ivu-collapse-simple > .ivu-collapse-item > .ivu-collapse-content > .ivu-collapse-content-box {
+  padding-top: 0;
+}
+.ivu-collapse-item:last-child > .ivu-collapse-content {
+  border-radius: 0 0 3px 3px;
+}

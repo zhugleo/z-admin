@@ -1,0 +1,242 @@
+.ivu-tooltip {
+  display: inline-block;
+}
+.ivu-tooltip-rel {
+  display: inline-block;
+  position: relative;
+  width: inherit;
+}
+.ivu-tooltip-popper {
+  display: block;
+  visibility: visible;
+  font-size: 14px;
+  line-height: 1.5;
+  position: absolute;
+  z-index: 1060;
+}
+.ivu-tooltip-popper[x-placement^="top"] {
+  padding: 5px 0 8px 0;
+}
+.ivu-tooltip-popper[x-placement^="right"] {
+  padding: 0 5px 0 8px;
+}
+.ivu-tooltip-popper[x-placement^="bottom"] {
+  padding: 8px 0 5px 0;
+}
+.ivu-tooltip-popper[x-placement^="left"] {
+  padding: 0 8px 0 5px;
+}
+.ivu-tooltip-popper[x-placement^="top"] .ivu-tooltip-arrow {
+  bottom: 3px;
+  border-width: 5px 5px 0;
+  border-top-color: rgba(70, 76, 91, 0.9);
+}
+.ivu-tooltip-popper[x-placement="top"] .ivu-tooltip-arrow {
+  left: 50%;
+  margin-left: -5px;
+}
+.ivu-tooltip-popper[x-placement="top-start"] .ivu-tooltip-arrow {
+  left: 16px;
+}
+.ivu-tooltip-popper[x-placement="top-end"] .ivu-tooltip-arrow {
+  right: 16px;
+}
+.ivu-tooltip-popper[x-placement^="right"] .ivu-tooltip-arrow {
+  left: 3px;
+  border-width: 5px 5px 5px 0;
+  border-right-color: rgba(70, 76, 91, 0.9);
+}
+.ivu-tooltip-popper[x-placement="right"] .ivu-tooltip-arrow {
+  top: 50%;
+  margin-top: -5px;
+}
+.ivu-tooltip-popper[x-placement="right-start"] .ivu-tooltip-arrow {
+  top: 8px;
+}
+.ivu-tooltip-popper[x-placement="right-end"] .ivu-tooltip-arrow {
+  bottom: 8px;
+}
+.ivu-tooltip-popper[x-placement^="left"] .ivu-tooltip-arrow {
+  right: 3px;
+  border-width: 5px 0 5px 5px;
+  border-left-color: rgba(70, 76, 91, 0.9);
+}
+.ivu-tooltip-popper[x-placement="left"] .ivu-tooltip-arrow {
+  top: 50%;
+  margin-top: -5px;
+}
+.ivu-tooltip-popper[x-placement="left-start"] .ivu-tooltip-arrow {
+  top: 8px;
+}
+.ivu-tooltip-popper[x-placement="left-end"] .ivu-tooltip-arrow {
+  bottom: 8px;
+}
+.ivu-tooltip-popper[x-placement^="bottom"] .ivu-tooltip-arrow {
+  top: 3px;
+  border-width: 0 5px 5px;
+  border-bottom-color: rgba(70, 76, 91, 0.9);
+}
+.ivu-tooltip-popper[x-placement="bottom"] .ivu-tooltip-arrow {
+  left: 50%;
+  margin-left: -5px;
+}
+.ivu-tooltip-popper[x-placement="bottom-start"] .ivu-tooltip-arrow {
+  left: 16px;
+}
+.ivu-tooltip-popper[x-placement="bottom-end"] .ivu-tooltip-arrow {
+  right: 16px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper {
+  display: block;
+  visibility: visible;
+  font-size: 14px;
+  line-height: 1.5;
+  position: absolute;
+  z-index: 1060;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement^="top"] {
+  padding: 7px 0 10px 0;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement^="right"] {
+  padding: 0 7px 0 10px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement^="bottom"] {
+  padding: 10px 0 7px 0;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement^="left"] {
+  padding: 0 10px 0 7px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement^="top"] .ivu-tooltip-arrow {
+  bottom: 3px;
+  border-width: 7px 7px 0;
+  border-top-color: hsla(0, 0%, 85%, 0.5);
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement="top"] .ivu-tooltip-arrow {
+  left: 50%;
+  margin-left: -7px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement="top-start"] .ivu-tooltip-arrow {
+  left: 16px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement="top-end"] .ivu-tooltip-arrow {
+  right: 16px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement^="right"] .ivu-tooltip-arrow {
+  left: 3px;
+  border-width: 7px 7px 7px 0;
+  border-right-color: hsla(0, 0%, 85%, 0.5);
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement="right"] .ivu-tooltip-arrow {
+  top: 50%;
+  margin-top: -7px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement="right-start"] .ivu-tooltip-arrow {
+  top: 8px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement="right-end"] .ivu-tooltip-arrow {
+  bottom: 8px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement^="left"] .ivu-tooltip-arrow {
+  right: 3px;
+  border-width: 7px 0 7px 7px;
+  border-left-color: hsla(0, 0%, 85%, 0.5);
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement="left"] .ivu-tooltip-arrow {
+  top: 50%;
+  margin-top: -7px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement="left-start"] .ivu-tooltip-arrow {
+  top: 8px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement="left-end"] .ivu-tooltip-arrow {
+  bottom: 8px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement^="bottom"] .ivu-tooltip-arrow {
+  top: 3px;
+  border-width: 0 7px 7px;
+  border-bottom-color: hsla(0, 0%, 85%, 0.5);
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement="bottom"] .ivu-tooltip-arrow {
+  left: 50%;
+  margin-left: -7px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement="bottom-start"] .ivu-tooltip-arrow {
+  left: 16px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement="bottom-end"] .ivu-tooltip-arrow {
+  right: 16px;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement^="top"] .ivu-tooltip-arrow:after {
+  content: " ";
+  bottom: 1px;
+  margin-left: -7px;
+  border-bottom-width: 0;
+  border-top-width: 7px;
+  border-top-color: #fff;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement^="right"] .ivu-tooltip-arrow:after {
+  content: " ";
+  left: 1px;
+  bottom: -7px;
+  border-left-width: 0;
+  border-right-width: 7px;
+  border-right-color: #fff;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement^="bottom"] .ivu-tooltip-arrow:after {
+  content: " ";
+  top: 1px;
+  margin-left: -7px;
+  border-top-width: 0;
+  border-bottom-width: 7px;
+  border-bottom-color: #fff;
+}
+.ivu-tooltip-light.ivu-tooltip-popper[x-placement^="left"] .ivu-tooltip-arrow:after {
+  content: " ";
+  right: 1px;
+  border-right-width: 0;
+  border-left-width: 7px;
+  border-left-color: #fff;
+  bottom: -7px;
+}
+.ivu-tooltip-inner {
+  max-width: 250px;
+  min-height: 34px;
+  padding: 8px 12px;
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+  background-color: rgba(70, 76, 91, 0.9);
+  border-radius: 4px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+}
+.ivu-tooltip-inner-with-width {
+  white-space: pre-wrap;
+  text-align: justify;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+.ivu-tooltip-light .ivu-tooltip-inner {
+  background-color: #fff;
+  color: #515a6e;
+}
+.ivu-tooltip-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+}
+.ivu-tooltip-light .ivu-tooltip-arrow {
+  border-width: 8px;
+}
+.ivu-tooltip-light .ivu-tooltip-arrow:after {
+  display: block;
+  width: 0;
+  height: 0;
+  position: absolute;
+  border-color: transparent;
+  border-style: solid;
+  content: "";
+  border-width: 7px;
+}

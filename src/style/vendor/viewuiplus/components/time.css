@@ -1,0 +1,6 @@
+.ivu-time-with-hash {
+  cursor: pointer;
+}
+.ivu-time-with-hash:hover {
+  text-decoration: underline;
+}

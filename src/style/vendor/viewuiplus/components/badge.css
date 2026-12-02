@@ -1,0 +1,170 @@
+.ivu-badge {
+  position: relative;
+  display: inline-block;
+}
+.ivu-badge-count {
+  font-family: "Monospaced Number";
+  line-height: 1;
+  vertical-align: middle;
+  position: absolute;
+  transform: translateX(50%);
+  top: -10px;
+  right: 0;
+  height: 20px;
+  border-radius: 10px;
+  min-width: 20px;
+  background: #ed4014;
+  border: 1px solid transparent;
+  color: #fff;
+  line-height: 18px;
+  text-align: center;
+  padding: 0 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  transform-origin: -10% center;
+  z-index: 10;
+  box-shadow: 0 0 0 1px #fff;
+}
+.ivu-badge-count-custom {
+  background: transparent;
+  color: inherit;
+  border-color: transparent;
+  box-shadow: none;
+}
+.ivu-badge-count a,
+.ivu-badge-count a:hover {
+  color: #fff;
+}
+.ivu-badge-count-alone {
+  top: auto;
+  display: block;
+  position: relative;
+  transform: translateX(0);
+}
+.ivu-badge-count-primary {
+  background: #2d8cf0;
+}
+.ivu-badge-count-success {
+  background: #19be6b;
+}
+.ivu-badge-count-error {
+  background: #ed4014;
+}
+.ivu-badge-count-warning {
+  background: #ff9900;
+}
+.ivu-badge-count-info {
+  background: #2db7f5;
+}
+.ivu-badge-count-normal {
+  background: #e6ebf1;
+  color: #808695;
+}
+.ivu-badge-dot {
+  position: absolute;
+  transform: translateX(-50%);
+  transform-origin: 0 center;
+  top: -4px;
+  right: -8px;
+  height: 8px;
+  width: 8px;
+  border-radius: 100%;
+  background: #ed4014;
+  z-index: 10;
+  box-shadow: 0 0 0 1px #fff;
+}
+.ivu-badge-status {
+  line-height: inherit;
+  vertical-align: baseline;
+}
+.ivu-badge-status-dot {
+  width: 6px;
+  height: 6px;
+  display: inline-block;
+  border-radius: 50%;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+.ivu-badge-status-success {
+  background-color: #19be6b;
+}
+.ivu-badge-status-processing {
+  background-color: #2d8cf0;
+  position: relative;
+}
+.ivu-badge-status-processing:after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid #2d8cf0;
+  content: '';
+  animation: aniStatusProcessing 1.2s infinite ease-in-out;
+}
+.ivu-badge-status-default {
+  background-color: #e6ebf1;
+}
+.ivu-badge-status-error {
+  background-color: #ed4014;
+}
+.ivu-badge-status-warning {
+  background-color: #ff9900;
+}
+.ivu-badge-status-text {
+  display: inline-block;
+  color: #515a6e;
+  font-size: 14px;
+  margin-left: 6px;
+}
+.ivu-badge-status-pink {
+  background-color: #eb2f96;
+}
+.ivu-badge-status-magenta {
+  background-color: #eb2f96;
+}
+.ivu-badge-status-red {
+  background-color: #f5222d;
+}
+.ivu-badge-status-volcano {
+  background-color: #fa541c;
+}
+.ivu-badge-status-orange {
+  background-color: #fa8c16;
+}
+.ivu-badge-status-yellow {
+  background-color: #fadb14;
+}
+.ivu-badge-status-gold {
+  background-color: #faad14;
+}
+.ivu-badge-status-cyan {
+  background-color: #13c2c2;
+}
+.ivu-badge-status-lime {
+  background-color: #a0d911;
+}
+.ivu-badge-status-green {
+  background-color: #52c41a;
+}
+.ivu-badge-status-blue {
+  background-color: #1890ff;
+}
+.ivu-badge-status-geekblue {
+  background-color: #2f54eb;
+}
+.ivu-badge-status-purple {
+  background-color: #722ed1;
+}
+@keyframes aniStatusProcessing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,41 @@
+.ivu-number-info-title {
+  margin-bottom: 16px;
+  color: #17233d;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+.ivu-number-info-subTitle {
+  height: 22px;
+  overflow: hidden;
+  color: #808695;
+  font-size: 14px;
+  line-height: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  word-break: break-all;
+}
+.ivu-number-info-value {
+  margin-top: 4px;
+  overflow: hidden;
+  font-size: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  word-break: break-all;
+}
+.ivu-number-info-total {
+  display: inline-block;
+  height: 32px;
+  margin-right: 32px;
+  color: #515a6e;
+  font-size: 24px;
+  line-height: 32px;
+}
+.ivu-number-info-subTotal {
+  display: inline-block;
+  height: 32px;
+  line-height: 32px;
+  margin-right: 0;
+  vertical-align: top;
+  font-size: 14px;
+  color: #808695;
+}

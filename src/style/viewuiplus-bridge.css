@@ -1,0 +1,495 @@
+/**
+ * 第 3 层：view-ui-plus 桥接覆盖
+ *
+ * 让 .ivu-* 组件与 Tailwind 工具类同源变色，亮暗切换无需重编译。
+ * 权威设计见 docs/theme/tokens.md §7。
+ *
+ * 约束：默认禁止 !important；只用选择器权重与 @layer 顺序控制。
+ * 三处 !important 例外：侧栏选中项透明底、Transfer 浮层选项字号、设置抽屉 Tooltip
+ * 层级——库方把这几条声明写成了 !important 或行内样式，不用 !important 无法覆盖。
+ *
+ * 覆盖范围（DESIGN.md §6 要求亮暗双主题下组件全部可用）：
+ * 1. 主色系（按钮 / 开关 / 复选 / 单选 / 链接 / 菜单）
+ * 2. 菜单底色（交给 --admin-sidebar-* 主题令牌，库默认写死 #515a6e）
+ * 3. 暗色容器层（卡片 / 表格 / 弹层 / 消息 / 分页 / 表单 / 分割线）
+ */
+
+/* ============ 0. 圆角与阴影（DESIGN.md §2.3 / §2.4） ============ */
+
+/* 库内默认：按钮 4px / 小组件 3px、输入与选择器 4px、卡片 4px 且无阴影，
+   与规范「常规组件 6px、卡片 8px、卡片用轻量阴影」不符，统一改走令牌。
+   注意排除 circle 系列：.ivu-btn-circle 与本选择器权重相同，会因加载顺序被压掉圆角。 */
+.ivu-btn:not(.ivu-btn-circle):not(.ivu-btn-circle-outline) {
+  border-radius: var(--admin-radius-md);
+}
+
+.ivu-input,
+.ivu-select-selection {
+  border-radius: var(--admin-radius-md);
+}
+
+.ivu-card {
+  border-radius: var(--admin-radius-lg);
+  box-shadow: var(--admin-shadow-card);
+}
+
+/* ============ 0.5 字号缩放下的 Transfer 浮层 ============ */
+
+/* 浮层挂在 body 上，view-ui-plus 用 getBoundingClientRect 算出物理坐标再写入
+   top/left/width；html zoom 会把这些值当 CSS px 二次缩放，下拉就与输入框错位。
+   抵消一次，让物理坐标原样生效。默认档该变量为 1，不改变现有行为。 */
+.ivu-select-dropdown-transfer {
+  zoom: calc(1 / var(--admin-font-zoom, 1));
+}
+
+/* 浮层坐标不再缩放，选项字号要单独跟随档位，才与输入框里的文字一样大。
+   库方 .ivu-select-item 的 font-size 带 !important，这里只能同级覆盖。 */
+.ivu-select-dropdown-transfer .ivu-select-item {
+  font-size: calc(14px * var(--admin-font-zoom, 1)) !important;
+}
+
+/* ============ 0.55 设置抽屉的 Tooltip 层级 ============ */
+
+/* 布局图示卡片的 Tooltip transfer 到 body 后，库把 z-index 以行内样式写成
+   1060 + tIndex，会被设置抽屉遮罩（z-3100）盖住；抽屉自身的 overflow 也会裁切
+   非 transfer 浮层。用 transfer-class-name 限定范围，提到遮罩之上。 */
+.lay-setting-tooltip.ivu-tooltip-popper {
+  z-index: 3200 !important;
+}
+
+/* ============ 0.6 查询区表单排布 ============ */
+
+/* iView 默认给每个 FormItem 留 24px 下外边距，操作区按整行底部对齐时会比
+   输入框低 24px。查询区改由 Row 的 row-gap 承担行间距，按钮与控件底边对齐。
+   多行字段仍保留间距，折叠展开时不会挤在一起。 */
+.re-table-toolbar__search .ivu-form-item {
+  margin-bottom: 0;
+}
+
+.re-table-toolbar__search .ivu-row {
+  row-gap: 16px;
+}
+
+/* ============ 1. 主色系 ============ */
+
+/* 注意 :not(.ivu-btn-ghost)：ghost 按钮是透明背景 + 主色文字，命中主色背景会让文字"隐身" */
+.ivu-btn-primary:not(.ivu-btn-ghost),
+.ivu-switch-checked,
+.ivu-checkbox-checked .ivu-checkbox-inner,
+.ivu-radio-checked .ivu-radio-inner {
+  background-color: var(--admin-color-primary);
+  border-color: var(--admin-color-primary);
+}
+
+.ivu-btn-primary:not(.ivu-btn-ghost):hover {
+  background-color: var(--admin-color-primary-hover, var(--admin-color-primary));
+  border-color: var(--admin-color-primary-hover, var(--admin-color-primary));
+}
+
+.ivu-menu-item-selected,
+.ivu-menu-submenu-title:hover {
+  color: var(--admin-color-primary);
+}
+
+.ivu-link,
+.ivu-btn-text {
+  color: var(--admin-color-primary);
+}
+
+/* 表格行内的危险文字操作（如"删除"）：提供类钩子，避免视图层写内联色值 */
+.ivu-btn-text.is-danger,
+.ivu-link.is-danger {
+  color: var(--admin-color-danger);
+}
+
+/* 其余写死主色的库内元素：分页当前页、下拉选中项。
+   不补这几处，换彩主题时会出现「紫色界面里有一块蓝」（两套视觉体系）。 */
+.ivu-page-item-active {
+  border-color: var(--admin-color-primary);
+}
+
+.ivu-page-item-active a,
+.ivu-select-item-selected,
+.ivu-select-item-selected:hover {
+  color: var(--admin-color-primary);
+}
+
+/* 实心语义标签（<Tag color="primary|success|warning|error"> → .ivu-tag-*）：
+   库内是写死的实色底，换彩主题后 primary 标签仍是蓝色，这里改走语义令牌 */
+.ivu-tag-primary {
+  background: var(--admin-color-primary);
+  border-color: var(--admin-color-primary);
+}
+
+.ivu-tag-success {
+  background: var(--admin-color-success);
+  border-color: var(--admin-color-success);
+}
+
+.ivu-tag-warning {
+  background: var(--admin-color-warning);
+  border-color: var(--admin-color-warning);
+}
+
+.ivu-tag-error {
+  background: var(--admin-color-danger);
+  border-color: var(--admin-color-danger);
+}
+
+/* ============ 2. 侧栏菜单：底色与文字全部走主题令牌 ============ */
+
+/* 库默认 .ivu-menu-dark 底色 #515a6e、悬浮 #515a6e，与 8 套侧栏主题完全无关；
+   这里置为透明，让 .sidebar-container 的 --admin-bg-sidebar 透出 */
+html .ivu-menu-dark.ivu-menu-vertical {
+  background: transparent;
+}
+
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-item,
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-submenu-title {
+  color: var(--admin-sidebar-text);
+}
+
+/* 二级叶子在库内单独写了 `.ivu-menu-submenu .ivu-menu-item:hover{color:#fff}`
+   （权重 0,5,0，高于前两条 0,4,1），亮白侧栏下悬停会变白字、看不见。
+   这里补一条同路径选择器把权重抬到 0,5,1，悬停色统一跟随主题激活色。 */
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-item:hover,
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-submenu-title:hover,
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-submenu .ivu-menu-item:hover {
+  color: var(--admin-sidebar-active);
+  background: var(--admin-sidebar-hover);
+}
+
+/* 选中态：一级无子菜单项与二级叶子共用同一套「主色胶囊」。
+   库内一级激活底色是 #363e4f、二级激活是 !important 的 #2d8cf0，
+   这里统一压成透明底，胶囊改画在 ::before 上（inset 留白 + 圆角），文字反白，
+   因此「首页 / 权限演示」这类无二级菜单的项也有和二级叶子一致的选中块。
+   下面这条 background 是本文件唯一一处 !important：库把二级叶子激活底色写成了
+   !important，不用 !important 压不住它，胶囊就画不出来。 */
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-item-active:not(.ivu-menu-submenu),
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-item-active:not(.ivu-menu-submenu):hover,
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-submenu .ivu-menu-item-active,
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-submenu .ivu-menu-item-active:hover {
+  color: #fff;
+  background: transparent !important;
+}
+
+/* 胶囊块：伪元素不受库内 background !important 影响，同时天然被 li 的 z-index 兜住 */
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-item-active:not(.ivu-menu-submenu)::before,
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-submenu .ivu-menu-item-active::before {
+  content: '';
+  position: absolute;
+  inset: 4px 8px;
+  border-radius: var(--admin-radius-md);
+  background: var(--admin-sidebar-active);
+}
+
+/* 胶囊是绝对定位的伪元素，会盖在普通行内内容之上（定位元素绘制层级更高），
+   图标与标题必须自己定位并抬到 z-index 1，否则选中项只剩一块纯色 */
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-item-active > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 库内激活项右侧的 2px 主色竖条（::after）在胶囊方案里是多余残边 */
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-item-active:not(.ivu-menu-submenu)::after {
+  display: none;
+}
+
+/* 当前路由位于某个子菜单内部时，父级标题被库内
+   `.ivu-menu-dark.ivu-menu-vertical .ivu-menu-child-item-active > .ivu-menu-submenu-title`
+   写成 #fff（权重 0,4,0，高于上面那条 0,3,1），在浅色侧栏（白底）里会变成白字白底、
+   整条菜单看不见。这里用多一个 html 类型选择器压过它，并跟随主题激活色。 */
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-child-item-active > .ivu-menu-submenu-title {
+  color: var(--admin-sidebar-active);
+}
+
+/* 展开的子菜单与父级标题同样去底，避免出现库默认的 #363e4f / #515a6e 色块 */
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-opened,
+html .ivu-menu-dark.ivu-menu-vertical .ivu-menu-opened .ivu-menu-submenu-title {
+  background: transparent;
+}
+
+/* 浅色 Menu 在暗色主题下去掉库内白底（mix 二级栏等仍会用到 light） */
+html.dark .ivu-menu-light {
+  background: transparent;
+}
+
+/* 顶部菜单模式的深色横向菜单：底色由 header 提供，文字/激活态跟随侧栏主题 */
+html .ivu-menu-dark.ivu-menu-horizontal {
+  background: transparent;
+}
+html .ivu-menu-dark.ivu-menu-horizontal .ivu-menu-item,
+html .ivu-menu-dark.ivu-menu-horizontal .ivu-menu-submenu-title {
+  color: var(--admin-sidebar-text);
+}
+html .ivu-menu-dark.ivu-menu-horizontal .ivu-menu-item-active,
+html .ivu-menu-dark.ivu-menu-horizontal .ivu-menu-item:hover,
+html .ivu-menu-dark.ivu-menu-horizontal .ivu-menu-submenu-title:hover {
+  /* 不能写死白色：亮白主题的顶栏是浅底，白字悬停会直接消失 */
+  color: var(--admin-sidebar-active);
+}
+html .ivu-menu-dark.ivu-menu-horizontal .ivu-menu-item-active {
+  border-bottom-color: var(--admin-sidebar-active);
+}
+html .ivu-menu-dark.ivu-menu-horizontal::after {
+  background-color: transparent;
+}
+
+/* 顶栏一级菜单的选中态：库内只给 li 挂 .ivu-menu-item-active 并改 li 的颜色，
+   但子菜单的可见文字在标题 div 上、本文件又给标题写了默认色，
+   于是「选中了子菜单，一级看起来还是没选中」。这里把标题颜色和下划线一起补齐。 */
+html .ivu-menu-dark.ivu-menu-horizontal > .ivu-menu-item.ivu-menu-item-active,
+html
+  .ivu-menu-dark.ivu-menu-horizontal
+  > .ivu-menu-submenu.ivu-menu-item-active
+  > .ivu-menu-submenu-title {
+  color: var(--admin-sidebar-active);
+}
+
+html .ivu-menu-dark.ivu-menu-horizontal > .ivu-menu-item.ivu-menu-item-active,
+html .ivu-menu-dark.ivu-menu-horizontal > .ivu-menu-submenu.ivu-menu-item-active {
+  position: relative;
+}
+
+html .ivu-menu-dark.ivu-menu-horizontal > .ivu-menu-item.ivu-menu-item-active::after,
+html .ivu-menu-dark.ivu-menu-horizontal > .ivu-menu-submenu.ivu-menu-item-active::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--admin-sidebar-active);
+}
+
+/* ============ 3. 暗色容器层 ============ */
+
+html.dark .ivu-card,
+html.dark .ivu-table-wrapper,
+html.dark .ivu-modal-content,
+html.dark .ivu-select-dropdown,
+html.dark .ivu-dropdown-menu,
+html.dark .ivu-poptip-inner,
+html.dark .ivu-poptip-body,
+html.dark .ivu-message-notice-content {
+  background-color: var(--admin-bg-container);
+  color: var(--admin-text-regular);
+  border-color: var(--admin-border-base);
+}
+
+html.dark .ivu-modal-header,
+html.dark .ivu-modal-footer,
+html.dark .ivu-card-head {
+  border-color: var(--admin-border-light);
+}
+
+html.dark .ivu-modal-header-inner,
+html.dark .ivu-modal-confirm-head-title,
+html.dark .ivu-card-head p,
+html.dark .ivu-form-item-label {
+  color: var(--admin-text-primary);
+}
+
+/* 表格：库把 th/td/.ivu-table 各自写死白底，只覆写 wrapper 不够（暗色下整表纯白） */
+html.dark .ivu-table {
+  background-color: var(--admin-bg-container);
+  color: var(--admin-text-regular);
+}
+
+html.dark .ivu-table th {
+  background-color: var(--admin-bg-elevated);
+  color: var(--admin-text-primary);
+}
+
+html.dark .ivu-table td {
+  background-color: var(--admin-bg-container);
+  color: var(--admin-text-regular);
+  border-bottom-color: var(--admin-border-light);
+}
+
+html.dark .ivu-table th {
+  border-bottom-color: var(--admin-border-base);
+}
+
+html.dark .ivu-table-stripe .ivu-table-body tr:nth-child(2n) td,
+html.dark .ivu-table-stripe .ivu-table-fixed-body tr:nth-child(2n) td {
+  background-color: var(--admin-bg-elevated);
+}
+
+html.dark .ivu-table-row-hover td,
+html.dark .ivu-table-row-highlight td {
+  background-color: var(--admin-bg-hover);
+}
+
+html.dark .ivu-table-tip {
+  background-color: var(--admin-bg-container);
+  color: var(--admin-text-secondary);
+}
+
+/* 表格四周的 1px 描边由 ::before / ::after 画，库内是 #e8eaec */
+html.dark .ivu-table::before,
+html.dark .ivu-table::after,
+html.dark .ivu-table th.ivu-table-cell-with-selection,
+html.dark .ivu-table-fixed-right::before,
+html.dark .ivu-table-fixed::before {
+  background-color: var(--admin-border-light);
+}
+
+/* 分页 */
+html.dark .ivu-page-item,
+html.dark .ivu-page-prev,
+html.dark .ivu-page-next {
+  background-color: var(--admin-bg-container);
+  border-color: var(--admin-border-base);
+}
+
+html.dark .ivu-page-item a,
+html.dark .ivu-page-prev a,
+html.dark .ivu-page-next a,
+html.dark .ivu-page-total,
+html.dark .ivu-page-simple-pager input {
+  color: var(--admin-text-regular);
+  background-color: transparent;
+}
+
+html.dark .ivu-page-item-active {
+  border-color: var(--admin-color-primary);
+}
+
+html.dark .ivu-page-item-active a {
+  color: var(--admin-color-primary);
+}
+
+html.dark .ivu-page-options-sizer .ivu-select-selection,
+html.dark .ivu-page-options-elevator input {
+  background-color: var(--admin-bg-container);
+  border-color: var(--admin-border-base);
+  color: var(--admin-text-regular);
+}
+
+/* 分割线 / 空状态 / 加载遮罩 */
+html.dark .ivu-divider,
+html.dark .ivu-divider-horizontal .ivu-divider-inner-text {
+  color: var(--admin-text-regular);
+}
+
+html.dark .ivu-divider {
+  background-color: var(--admin-border-light);
+}
+
+html.dark .ivu-spin-fix {
+  background-color: rgba(28, 28, 28, 0.85);
+}
+
+/* 表单与基础控件 */
+html.dark .ivu-input,
+html.dark .ivu-select-selection,
+html.dark .ivu-input-number,
+html.dark .ivu-input-number-input {
+  background-color: var(--admin-bg-container);
+  color: var(--admin-text-primary);
+  border-color: var(--admin-border-base);
+}
+
+html.dark .ivu-input::placeholder,
+html.dark .ivu-select-placeholder {
+  color: var(--admin-text-placeholder);
+}
+
+/* 默认按钮：亮色下为白底，暗色下必须跟随容器层 */
+html.dark .ivu-btn-default {
+  background-color: var(--admin-bg-container);
+  border-color: var(--admin-border-base);
+  color: var(--admin-text-regular);
+}
+
+html.dark .ivu-btn-default:hover {
+  background-color: var(--admin-bg-hover);
+  border-color: var(--admin-border-dark);
+  color: var(--admin-text-primary);
+}
+
+html.dark .ivu-checkbox-wrapper,
+html.dark .ivu-radio-wrapper,
+html.dark .ivu-dropdown-item,
+html.dark .ivu-select-item {
+  color: var(--admin-text-regular);
+}
+
+html.dark .ivu-dropdown-item:hover,
+html.dark .ivu-select-item:hover,
+html.dark .ivu-select-item-focus {
+  background-color: var(--admin-bg-hover);
+}
+
+/* Tag：彩色标签由库内 .ivu-tag-color-* 负责（文字色 + 描边，暗色下已可读）；
+   默认标签是「透明底 + #515a6e 文字」，暗色下等于深底深字，必须提亮 */
+html.dark .ivu-tag:not([class*='ivu-tag-color']):not(.ivu-tag-dot):not(.ivu-tag-border) {
+  background-color: var(--admin-bg-hover);
+  border-color: transparent;
+  color: var(--admin-text-regular);
+}
+
+/* ============ 4. 顶部菜单模式的下拉层 ============ */
+
+/* 库内下拉底色写死 #fff，而 .ivu-menu-dark 又把菜单项文字设成 rgba(255,255,255,.7)：
+   亮色下等于白底白字（二级菜单直接"消失"），暗色下是深底灰字（发灰难认）。
+   这里让下拉层跟随顶栏底色，菜单文字与一级菜单用同一个令牌，亮暗两套都没有偏差。
+   选择器必须补足 `.ivu-menu-horizontal .ivu-menu-submenu` 这两层：
+   库内写的是 `.ivu-menu-horizontal .ivu-menu-submenu .ivu-select-dropdown .ivu-menu-item`
+   （0,4,0），只写 `.horizontal-menu .ivu-select-dropdown .ivu-menu-item` 会被它压掉。 */
+html .horizontal-menu .ivu-menu-horizontal .ivu-menu-submenu .ivu-select-dropdown {
+  background: var(--admin-bg-sidebar);
+  border: 1px solid var(--admin-sidebar-hover);
+}
+
+html .horizontal-menu .ivu-menu-horizontal .ivu-menu-submenu .ivu-select-dropdown .ivu-menu-item,
+html
+  .horizontal-menu
+  .ivu-menu-horizontal
+  .ivu-menu-submenu
+  .ivu-select-dropdown
+  .ivu-menu-submenu-title {
+  color: var(--admin-sidebar-text);
+}
+
+html
+  .horizontal-menu
+  .ivu-menu-horizontal
+  .ivu-menu-submenu
+  .ivu-select-dropdown
+  .ivu-menu-item:hover,
+html
+  .horizontal-menu
+  .ivu-menu-horizontal
+  .ivu-menu-submenu
+  .ivu-select-dropdown
+  .ivu-menu-submenu-title:hover {
+  color: var(--admin-sidebar-active);
+  background: var(--admin-sidebar-hover);
+}
+
+html
+  .horizontal-menu
+  .ivu-menu-horizontal
+  .ivu-menu-submenu
+  .ivu-select-dropdown
+  .ivu-menu-item-active,
+html
+  .horizontal-menu
+  .ivu-menu-horizontal
+  .ivu-menu-submenu
+  .ivu-select-dropdown
+  .ivu-menu-submenu-title-active,
+/* 库给嵌套父级挂的是 child-item-active（不是 item-active），不补这条父级永远是灰字 */
+html
+  .horizontal-menu
+  .ivu-menu-horizontal
+  .ivu-menu-submenu
+  .ivu-select-dropdown
+  .ivu-menu-child-item-active
+  > .ivu-menu-submenu-title {
+  color: var(--admin-sidebar-active);
+}
+
+

@@ -1,0 +1,71 @@
+.ivu-tree {
+  position: relative;
+}
+.ivu-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+.ivu-tree ul.ivu-dropdown-menu {
+  padding: 0;
+}
+.ivu-tree ul li {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  white-space: nowrap;
+  outline: none;
+}
+.ivu-tree ul li.ivu-dropdown-item {
+  margin: 0;
+  padding: 7px 16px;
+  white-space: nowrap;
+}
+.ivu-tree li ul {
+  margin: 0;
+  padding: 0 0 0 18px;
+}
+.ivu-tree-title {
+  display: inline-block;
+  margin: 0;
+  padding: 0 4px;
+  border-radius: 3px;
+  cursor: pointer;
+  vertical-align: top;
+  color: #515a6e;
+  transition: all 0.2s ease-in-out;
+}
+.ivu-tree-title:hover {
+  background-color: #eaf4fe;
+}
+.ivu-tree-title-selected,
+.ivu-tree-title-selected:hover {
+  background-color: #d5e8fc;
+}
+.ivu-tree-arrow {
+  cursor: pointer;
+  width: 12px;
+  text-align: center;
+  display: inline-block;
+}
+.ivu-tree-arrow i {
+  transition: all 0.2s ease-in-out;
+  font-size: 14px;
+  vertical-align: middle;
+}
+.ivu-tree-arrow-open i {
+  transform: rotate(90deg);
+}
+.ivu-tree .ivu-checkbox-wrapper {
+  margin-right: 4px;
+  margin-left: 4px;
+}
+.ivu-tree-context-menu {
+  position: absolute;
+}
+.ivu-tree-empty {
+  text-align: center;
+  color: #c5c8ce;
+  padding: 5px 0;
+}

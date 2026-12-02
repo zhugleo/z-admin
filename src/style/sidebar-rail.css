@@ -1,0 +1,129 @@
+/**
+ * 侧栏折叠态（图标栏）：vertical（左侧菜单模式）专用。
+ *
+ * 为什么单独一个全局文件：
+ * - view-ui-plus 的 Menu **没有 collapse 属性**（el-menu 有），库内只会把
+ *   `.ivu-menu-vertical` 的宽度改掉，文字照样渲染，64px 里全被裁掉。
+ *   折叠态必须由我们自己按 `.ivu-menu-*` 结构补样式，这类选择器跨组件，
+ *   写在 SFC 的 scoped 样式里要用 :deep() 且两个侧栏组件各写一遍；
+ * - 统一放在这里，避免写在组件里被 scoped 限制。
+ *
+ * 结构约定（NavVertical.vue）：根节点带 `.sidebar-rail`，
+ * 折叠时加 `.is-collapse`；菜单外层带 `.sidebar-menu-wrap`。
+ */
+
+/* 展开态裁掉宽度过渡期间溢出的文字；折叠态必须放开，否则飞出面板被切掉。
+   这两个状态写在同一文件里，靠源码顺序保证 .is-collapse 覆盖生效 */
+.sidebar-rail {
+  overflow: hidden;
+}
+
+/* 折叠后子菜单以「飞出面板」呈现，容器不能再裁切内容。
+   代价：折叠态菜单区不再滚动（展开态照旧可滚）。折叠态每项 44px，
+   常规视口能放下十余项；菜单特别长时展开侧栏操作即可，不为此再引入定位计算。 */
+.sidebar-rail.is-collapse,
+.sidebar-rail.is-collapse .sidebar-menu-wrap {
+  overflow: visible;
+}
+
+/* 一级项：去掉库内 24px 左右内边距，图标居中占满 64px。
+   高度必须显式给：内边距清零后行高只剩图标本身（18px），图标栏会挤成一坨 */
+.sidebar-rail.is-collapse .ivu-menu-vertical > .ivu-menu-item,
+.sidebar-rail.is-collapse .ivu-menu-vertical > .ivu-menu-submenu > .ivu-menu-submenu-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0;
+}
+
+/* 库内 .ivu-icon 自带 6px 右外边距（横向排版给文字留位）。纵向居中时
+   这段边距会被算进 flex 主轴，图标整体左偏 3px；两种折叠态都要清掉 */
+.sidebar-rail.is-collapse .ivu-menu-vertical > .ivu-menu-item .menu-icon,
+.sidebar-rail.is-collapse
+  .ivu-menu-vertical
+  > .ivu-menu-submenu
+  > .ivu-menu-submenu-title
+  .menu-icon {
+  margin-right: 0;
+}
+
+/* 折叠态没有文字，子菜单箭头也无处可指，隐藏 */
+.sidebar-rail.is-collapse
+  .ivu-menu-vertical
+  > .ivu-menu-submenu
+  > .ivu-menu-submenu-title
+  > .ivu-menu-submenu-title-icon {
+  display: none;
+}
+
+/* 飞出面板以子菜单项自身为定位基准 */
+.sidebar-rail.is-collapse .ivu-menu-vertical > .ivu-menu-submenu {
+  position: relative;
+}
+
+/* 一级子菜单改为悬浮飞出面板：库内是 v-show 的行内 display:none，
+   这里用 !important 强制展开成浮层，靠悬停控制可见性（visibility 不过渡，
+   保证键盘/鼠标移入移出都是即时的，不会出现"幽灵层"挡点击） */
+.sidebar-rail.is-collapse .ivu-menu-vertical > .ivu-menu-submenu > .ivu-menu {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  z-index: 30;
+  display: block !important;
+  width: 200px;
+  max-height: 80vh;
+  padding: 6px 0;
+  overflow-y: auto;
+  border-radius: var(--admin-radius-md);
+  background: var(--admin-bg-sidebar);
+  box-shadow: var(--admin-shadow-md);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.sidebar-rail.is-collapse .ivu-menu-vertical > .ivu-menu-submenu:hover > .ivu-menu {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* 飞出面板里的子项保持完整文字与常规排版（高度显式给，避免内边距清零后塌成一行） */
+.sidebar-rail.is-collapse .ivu-menu-vertical > .ivu-menu-submenu > .ivu-menu .ivu-menu-item {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+}
+
+/* 折叠且保留文字（设置项开启）：一级项改成图标在上、小字在下。
+   宽度由 NavVertical 的 76px 承载，文字单行省略，避免撑破窄栏。 */
+.sidebar-rail.is-collapse.is-show-text .ivu-menu-vertical > .ivu-menu-item,
+.sidebar-rail.is-collapse.is-show-text
+  .ivu-menu-vertical
+  > .ivu-menu-submenu
+  > .ivu-menu-submenu-title {
+  flex-direction: column;
+  gap: 2px;
+  height: 54px;
+  padding: 4px 0;
+  line-height: 1.2;
+}
+
+.sidebar-rail.is-collapse.is-show-text
+  .ivu-menu-vertical
+  > .ivu-menu-item
+  > .menu-title,
+.sidebar-rail.is-collapse.is-show-text
+  .ivu-menu-vertical
+  > .ivu-menu-submenu
+  > .ivu-menu-submenu-title
+  > .menu-title {
+  max-width: 68px;
+  margin-left: 0;
+  overflow: hidden;
+  font-size: 10px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

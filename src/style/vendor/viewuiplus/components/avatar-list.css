@@ -1,0 +1,32 @@
+.ivu-avatar-list {
+  display: inline-block;
+}
+.ivu-avatar-list-item {
+  display: inline-block;
+  margin-left: -8px;
+  cursor: pointer;
+}
+.ivu-avatar-list-item:first-child {
+  margin-left: 0;
+}
+.ivu-avatar-list-item .ivu-avatar {
+  border: 1px solid #fff;
+}
+.ivu-avatar-list-item-excess {
+  cursor: auto;
+}
+.ivu-avatar-list-large .ivu-avatar-list-item {
+  margin-left: -16px;
+}
+.ivu-avatar-list-large .ivu-avatar-list-item:first-child {
+  margin-left: 0;
+}
+.ivu-avatar-list-large .ivu-avatar-list-item-excess {
+  font-size: 16px;
+}
+.ivu-avatar-list-default .ivu-avatar-list-item {
+  margin-left: -12px;
+}
+.ivu-avatar-list-default .ivu-avatar-list-item:first-child {
+  margin-left: 0;
+}

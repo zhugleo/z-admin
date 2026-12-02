@@ -1,0 +1,107 @@
+.ivu-slider {
+  line-height: normal;
+}
+.ivu-slider-wrap {
+  width: 100%;
+  height: 4px;
+  margin: 16px 0;
+  background-color: #e8eaec;
+  border-radius: 3px;
+  vertical-align: middle;
+  position: relative;
+  cursor: pointer;
+}
+.ivu-slider-button-wrap {
+  width: 18px;
+  height: 18px;
+  text-align: center;
+  background-color: transparent;
+  position: absolute;
+  top: -5px;
+  transform: translateX(-50%);
+}
+.ivu-slider-button-wrap .ivu-tooltip {
+  display: block;
+  user-select: none;
+}
+.ivu-slider-button {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #57a3f3;
+  border-radius: 50%;
+  background-color: #fff;
+  transition: all 0.2s linear;
+  outline: 0;
+}
+.ivu-slider-button:focus,
+.ivu-slider-button:hover,
+.ivu-slider-button-dragging {
+  border-color: #2d8cf0;
+  transform: scale(1.5);
+}
+.ivu-slider-button:hover {
+  cursor: grab;
+}
+.ivu-slider-button-dragging,
+.ivu-slider-button-dragging:hover {
+  cursor: grabbing;
+}
+.ivu-slider-bar {
+  height: 4px;
+  background: #57a3f3;
+  border-radius: 3px;
+  position: absolute;
+}
+.ivu-slider-stop {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #fff;
+  transform: translateX(-50%);
+}
+.ivu-slider-marks {
+  top: 0;
+  left: 12px;
+  width: 18px;
+  height: 100%;
+}
+.ivu-slider-marks-item {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: #808695;
+  margin-top: 15px;
+}
+.ivu-slider-disabled {
+  cursor: not-allowed;
+}
+.ivu-slider-disabled .ivu-slider-wrap {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+.ivu-slider-disabled .ivu-slider-bar {
+  background-color: #ccc;
+}
+.ivu-slider-disabled .ivu-slider-button {
+  border-color: #ccc;
+}
+.ivu-slider-disabled .ivu-slider-button:hover,
+.ivu-slider-disabled .ivu-slider-button-dragging {
+  border-color: #ccc;
+}
+.ivu-slider-disabled .ivu-slider-button:hover {
+  cursor: not-allowed;
+}
+.ivu-slider-disabled .ivu-slider-button-dragging,
+.ivu-slider-disabled .ivu-slider-button-dragging:hover {
+  cursor: not-allowed;
+}
+.ivu-slider-input .ivu-slider-wrap {
+  width: auto;
+  margin-right: 100px;
+}
+.ivu-slider-input .ivu-input-number {
+  float: right;
+  margin-top: -14px;
+}

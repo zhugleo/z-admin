@@ -1,0 +1,104 @@
+.ivu-skeleton-item {
+  background: rgba(190, 190, 190, 0.2);
+  border-radius: 4px;
+}
+.ivu-skeleton-item-inline {
+  display: inline-block;
+}
+.ivu-skeleton-item-circle {
+  border-radius: 50%;
+}
+.ivu-skeleton-item-circle-small,
+.ivu-skeleton-item-square-small {
+  width: 24px;
+  height: 24px;
+}
+.ivu-skeleton-item-circle-large,
+.ivu-skeleton-item-square-large {
+  width: 40px;
+  height: 40px;
+}
+.ivu-skeleton-item-circle-default,
+.ivu-skeleton-item-square-default {
+  width: 32px;
+  height: 32px;
+}
+.ivu-skeleton-item-rect-small {
+  width: 120px;
+  height: 24px;
+}
+.ivu-skeleton-item-rect-large {
+  width: 200px;
+  height: 40px;
+}
+.ivu-skeleton-item-rect-default {
+  width: 160px;
+  height: 32px;
+}
+.ivu-skeleton-item-image {
+  position: relative;
+}
+.ivu-skeleton-item-image-small {
+  width: 32px;
+  height: 32px;
+}
+.ivu-skeleton-item-image-large {
+  width: 96px;
+  height: 96px;
+}
+.ivu-skeleton-item-image-default {
+  width: 48px;
+  height: 48px;
+}
+.ivu-skeleton-item-image-icon {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ccc;
+}
+.ivu-skeleton-item-title {
+  margin-bottom: 28px;
+}
+.ivu-skeleton-item-avatar {
+  margin-right: 16px;
+}
+.ivu-skeleton-item-round {
+  border-radius: 40px;
+}
+.ivu-skeleton-item-inner {
+  height: 16px;
+}
+.ivu-skeleton-item-animated {
+  position: relative;
+  overflow: hidden;
+}
+.ivu-skeleton-item-animated:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(190, 190, 190, 0.2) 25%, rgba(129, 129, 129, 0.24) 37%, rgba(190, 190, 190, 0.2) 63%);
+  background-size: 400% 100%;
+  animation: ivuSkeletonMove 1.4s ease infinite;
+}
+@keyframes ivuSkeletonMove {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+.ivu-skeleton {
+  background: #fff;
+}
+.ivu-skeleton .ivu-skeleton-item {
+  margin-top: 16px;
+}
+.ivu-skeleton .ivu-skeleton-item:first-child {
+  margin-top: 0;
+}
